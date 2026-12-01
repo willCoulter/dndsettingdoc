@@ -1,12 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import caltara from "../assets/Caltara.png";
-
-const facts = [
-  { k: "System", v: "Dungeons & Dragons 5e" },
-  { k: "Opening", v: "Caltara, capital of the Republic" },
-  { k: "Origins", v: "14 homelands, 12 paths of power" },
-];
 ---
 
 <section id="top" class="hero relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-[var(--color-obsidian)]">
@@ -23,7 +17,7 @@ const facts = [
 
   <p class="hero-vertical" aria-hidden="true">Two centuries after the Covenant of White Shores</p>
 
-  <div class="mx-auto flex w-full max-w-[90rem] flex-1 flex-col justify-end px-5 pb-10 pt-32 sm:px-8 lg:px-12 lg:pb-14">
+  <div class="mx-auto flex w-full max-w-[90rem] flex-1 flex-col justify-end px-5 pb-16 pt-32 sm:px-8 lg:px-12 lg:pb-24">
     <p class="chapter-mark">
       <span class="rule" aria-hidden="true"></span>
       <span>The Caltaran Republic</span>
@@ -44,18 +38,9 @@ const facts = [
         <a href="#summons" class="btn btn-primary">
           Answer the Summons <span class="arrow" aria-hidden="true">&rarr;</span>
         </a>
-        <a href="#lore" class="btn btn-ghost">Read the Lore</a>
       </div>
     </div>
 
-    <dl class="hero-facts mt-12 grid sm:grid-cols-3">
-      {facts.map((f) => (
-        <div class="hero-fact">
-          <dt>{f.k}</dt>
-          <dd>{f.v}</dd>
-        </div>
-      ))}
-    </dl>
   </div>
 </section>
 
@@ -76,37 +61,6 @@ const facts = [
     font-size: clamp(4.25rem, 17vw, 17rem);
     margin-left: -0.04em;
     filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.55)) drop-shadow(0 18px 40px rgba(0, 0, 0, 0.5));
-  }
-
-  .hero-facts {
-    border-top: 1px solid color-mix(in srgb, var(--color-gold-dim) 60%, transparent);
-  }
-  .hero-fact {
-    padding: 1.1rem 0 0;
-  }
-  @media (min-width: 640px) {
-    .hero-fact + .hero-fact {
-      padding-left: 1.75rem;
-      border-left: 1px solid color-mix(in srgb, var(--color-bronze-dark) 80%, transparent);
-    }
-    .hero-fact:not(:last-child) {
-      padding-right: 1.75rem;
-    }
-  }
-  .hero-fact dt {
-    font-family: var(--font-display);
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--color-gold-dim);
-  }
-  .hero-fact dd {
-    margin-top: 0.35rem;
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    letter-spacing: 0.06em;
-    color: var(--color-parchment);
   }
 
   .hero-vertical {
