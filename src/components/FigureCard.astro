@@ -14,20 +14,14 @@ const { name, role, hook, color, image, delay } = Astro.props;
 ---
 
 <div
-  class={`figure-card group panel-carved glow-hover overflow-hidden ${delay !== undefined ? "animate-rise" : ""}`}
-  style={delay !== undefined ? `animation-delay: ${delay}s` : undefined}
+  class="figure-card group panel-carved glow-hover overflow-hidden"
 >
-  <span class="corner-ornament tl"></span>
-  <span class="corner-ornament tr"></span>
-  <span class="corner-ornament bl"></span>
-  <span class="corner-ornament br"></span>
-
   <div class="figure-portrait-lg" style={`--accent:${color}`}>
     {image ? (
       <Image
         src={image}
         alt={name}
-        class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+        class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         widths={[320, 480, 640]}
         sizes="(min-width: 1024px) 25vw, 50vw"
       />

@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import Sigil from "./Sigil.astro";
+import ChapterHead from "./ChapterHead.astro";
 import authorityImg from "../assets/authority.jpg";
 import compassionImg from "../assets/compassion.jpg";
 import ambitionImg from "../assets/ambition.jpg";
@@ -481,32 +481,21 @@ const activeCss = paths
 
 <section
   id="power"
-  class="relative bg-[var(--color-obsidian-light)] bg-grain py-28 sm:py-36 px-6 overflow-hidden"
+  class="relative bg-[var(--color-obsidian-light)] bg-grain py-24 sm:py-32 px-5 sm:px-8 lg:px-12 overflow-hidden"
 >
-  <div class="mx-auto max-w-6xl">
-    <div class="text-center animate-rise">
-      <p class="eyebrow">Heirs of the Divine</p>
-      <h2
-        class="mt-4 font-display text-4xl sm:text-5xl text-[var(--color-parchment)] tracking-wide"
-      >
-        Embrace Your <span class="text-gold-gradient">Power</span>
-      </h2>
-      <Sigil class="mt-7" />
-      <p
-        class="mt-8 mx-auto max-w-2xl text-[var(--color-parchment-dim)] text-lg leading-relaxed"
-      >
-        Every soul born of Elderan is an heir to Authority, the divine power
-        beneath the world's order. Few ever wield it directly. But you will.
-        <span class="block mt-3 text-base">
-          <span class="text-[var(--color-gold-bright)]">Major Powers </span>
-          rise with the campaign's main story.
-          <span class="text-[var(--color-gold-bright)]"> Minor Powers </span>
-          are earned through backstory and the goals you set yourself.
-        </span>
-      </p>
-    </div>
+  <div class="mx-auto max-w-[90rem]">
+    <ChapterHead numeral="VI" label="Heirs of the divine" title="Twelve Paths of Power">
+      Every soul born of Elderan is an heir to Authority, the divine power
+      beneath the world's order. Few ever wield it directly. You will.
+      <span class="mt-4 block text-base">
+        <span class="text-[var(--color-gold-bright)]">Major powers</span> rise
+        with the campaign's main story.
+        <span class="text-[var(--color-gold-bright)]">Minor powers</span> are
+        earned through backstory and the goals you set yourself.
+      </span>
+    </ChapterHead>
 
-    <div class="power-track mt-16 animate-rise" style="animation-delay: 0.15s;">
+    <div class="power-track mt-12">
       <input
         type="radio"
         name="power-path"

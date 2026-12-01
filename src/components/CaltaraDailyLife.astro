@@ -1,18 +1,12 @@
 ---
-import Sigil from "./Sigil.astro";
+import ChapterHead from "./ChapterHead.astro";
 ---
 
-<section id="daily-life" class="relative bg-marble bg-grain py-28 sm:py-36 px-6">
-  <div class="mx-auto max-w-4xl">
-    <div class="text-center">
-      <p class="eyebrow">An Ordinary Tuesday</p>
-      <h2 class="mt-4 font-display text-4xl sm:text-5xl text-[var(--color-parchment)] tracking-wide">
-        Daily Life in <span class="text-gold-gradient">Caltara</span>
-      </h2>
-      <Sigil class="mt-7" />
-    </div>
+<section id="daily-life" class="relative bg-marble bg-grain px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+  <div class="relative mx-auto max-w-[90rem]">
+    <ChapterHead numeral="VI" label="An ordinary Tuesday" title="Daily Life in Caltara" />
 
-    <div class="mt-14 space-y-6 text-[var(--color-parchment-dim)] leading-relaxed text-lg">
+    <div class="daily mt-12 text-lg leading-relaxed text-[var(--color-parchment-dim)]">
       <p>
         The city runs on coffee houses before it runs on anything else.
         Ledger Quarter clerks trade favors and gossip over the same tables
@@ -44,3 +38,28 @@ import Sigil from "./Sigil.astro";
     </div>
   </div>
 </section>
+
+<style>
+  .daily {
+    columns: 1;
+  }
+  @media (min-width: 900px) {
+    .daily {
+      columns: 2;
+      column-gap: 4rem;
+      column-rule: 1px solid color-mix(in srgb, var(--color-bronze-dark) 70%, transparent);
+    }
+  }
+  .daily p {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+  }
+  .daily p:first-child::first-letter {
+    float: left;
+    margin: 0.35rem 0.6rem 0 0;
+    font-family: var(--font-display);
+    font-size: 4.2rem;
+    line-height: 0.8;
+    color: var(--color-gold-bright);
+  }
+</style>

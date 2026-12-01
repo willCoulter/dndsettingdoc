@@ -8,119 +8,213 @@ const links = [
   { href: "/#power", label: "Power" },
   { href: "/#factions", label: "Houses" },
   { href: "/#figures", label: "Figures" },
-  { href: "/#summons", label: "The Summons" },
 ];
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
-<header id="site-header" class="fixed top-4 sm:top-5 inset-x-0 z-50 px-3 sm:px-5">
-  <div
-    id="nav-island"
-    class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-[var(--color-bronze-dark)]/80 bg-[var(--color-obsidian)]/75 px-4 py-2.5 sm:px-6 backdrop-blur-xl transition-[box-shadow,border-color,background-color] duration-500"
-    style="box-shadow: 0 1px 0 rgba(240,210,138,0.08) inset, 0 18px 40px -20px rgba(0,0,0,0.85);"
-  >
-    <a href="/#top" class="relative flex items-center gap-2.5 group shrink-0">
-      <svg width="26" height="26" viewBox="0 0 30 30" class="text-[var(--color-gold)] shrink-0 transition-transform duration-500 group-hover:rotate-90 drop-shadow-[0_0_6px_rgba(201,162,75,0.4)]">
-        <g fill="none" stroke="currentColor" stroke-width="1.1">
+<header id="site-header" class="site-header fixed inset-x-0 top-0 z-50">
+  <div class="site-bar">
+  <div class="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
+    <a href="/#top" class="group flex shrink-0 items-center gap-3" aria-label="Elderan, home">
+      <svg width="22" height="22" viewBox="0 0 30 30" class="shrink-0 text-[var(--color-gold)] transition-transform duration-500 group-hover:rotate-45" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
           <rect x="3" y="3" width="24" height="24" transform="rotate(45 15 15)" />
           <circle cx="15" cy="15" r="3.5" />
         </g>
       </svg>
-      <span class="font-display text-base sm:text-lg tracking-roman text-[var(--color-parchment)]">ELDERAN</span>
+      <span class="font-display text-[0.95rem] font-semibold tracking-[0.32em] text-[var(--color-parchment)]">ELDERAN</span>
     </a>
 
-    <nav class="hidden xl:flex items-center gap-4 2xl:gap-6">
+    <nav class="hidden items-center gap-7 xl:flex" aria-label="Primary">
       {links.map((l) => (
         <a
           href={l.href}
-          class="relative py-1 font-display text-[0.68rem] tracking-[0.2em] uppercase text-[var(--color-parchment-dim)] hover:text-[var(--color-gold-bright)] transition-colors after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-[var(--color-gold-bright)] after:transition-[width] after:duration-300 hover:after:w-full"
+          class:list={["nav-item", { "is-current": l.href === path }]}
+          aria-current={l.href === path ? "page" : undefined}
         >
           {l.label}
         </a>
       ))}
     </nav>
 
-    <div class="flex items-center gap-2.5 shrink-0">
-      <a
-        href="/#creation"
-        class="hidden sm:inline-flex items-center gap-2 rounded-full border border-[var(--color-gold-dim)] px-4 py-1.5 font-display text-[0.68rem] tracking-[0.18em] uppercase text-[var(--color-gold-bright)] hover:bg-[var(--color-gold-dim)]/10 hover:border-[var(--color-gold)] transition-colors"
-      >
-        Enter the Republic
+    <div class="flex shrink-0 items-center gap-3">
+      <a href="/#summons" class="nav-cta hidden sm:inline-flex">
+        Answer the Summons
       </a>
-
       <button
         id="nav-toggle"
-        aria-label="Toggle navigation"
+        aria-label="Open menu"
         aria-expanded="false"
         aria-controls="mobile-nav"
-        class="xl:hidden relative h-8 w-8 shrink-0 text-[var(--color-gold-bright)]"
+        class="relative h-10 w-10 shrink-0 text-[var(--color-gold-bright)] xl:hidden"
       >
-        <span class="nav-bar absolute left-1/2 top-1/2 h-px w-5 -translate-x-1/2 bg-current transition-transform duration-300" style="translate: -50% -5px;"></span>
-        <span class="nav-bar absolute left-1/2 top-1/2 h-px w-5 -translate-x-1/2 bg-current transition-opacity duration-300"></span>
-        <span class="nav-bar absolute left-1/2 top-1/2 h-px w-5 -translate-x-1/2 bg-current transition-transform duration-300" style="translate: -50% 5px;"></span>
+        <span class="nav-bar nav-bar--a"></span>
+        <span class="nav-bar nav-bar--b"></span>
       </button>
     </div>
   </div>
+  </div>
 
-  <nav
-    id="mobile-nav"
-    class="xl:hidden mx-auto mt-2 grid max-w-6xl grid-rows-[0fr] transition-[grid-template-rows,opacity] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] opacity-0"
-  >
-    <div class="overflow-hidden">
-      <div class="grid grid-cols-2 gap-x-6 gap-y-4 rounded-3xl border border-[var(--color-bronze-dark)]/80 bg-[var(--color-obsidian)]/95 bg-grain px-6 py-7 backdrop-blur-xl">
-        {links.map((l) => (
-          <a
-            href={l.href}
-            class="nav-link font-display text-sm tracking-[0.16em] uppercase text-[var(--color-parchment-dim)] hover:text-[var(--color-gold-bright)] transition-colors"
-          >
-            {l.label}
-          </a>
+  <nav id="mobile-nav" class="mobile-nav xl:hidden" aria-label="Mobile" hidden>
+    <div class="flex h-full flex-col justify-between px-5 pb-10 pt-24 sm:px-8">
+      <ol class="space-y-1">
+        {links.map((l, i) => (
+          <li>
+            <a href={l.href} class="mobile-link group">
+              <span class="mobile-num">{["I", "II", "III", "IV", "V", "VI", "VII", "VIII"][i]}</span>
+              <span>{l.label}</span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ol>
+      <a href="/#summons" class="btn btn-primary mobile-link-cta w-full">
+        Answer the Summons <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
     </div>
   </nav>
 </header>
 
 <script>
-  const island = document.getElementById("nav-island");
+  const header = document.getElementById("site-header");
   const toggle = document.getElementById("nav-toggle");
   const mobileNav = document.getElementById("mobile-nav");
 
-  const onScroll = () => {
-    if (!island) return;
-    const scrolled = window.scrollY > 24;
-    island.classList.toggle("bg-[var(--color-obsidian)]/95", scrolled);
-    island.classList.toggle("border-[var(--color-gold-dim)]/50", scrolled);
-  };
+  const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 24);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  let open = false;
-  const setOpen = (next: boolean) => {
-    open = next;
+  const setOpen = (open: boolean) => {
     toggle?.setAttribute("aria-expanded", String(open));
+    toggle?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     toggle?.classList.toggle("nav-open", open);
-    mobileNav?.classList.toggle("grid-rows-[1fr]", open);
-    mobileNav?.classList.toggle("grid-rows-[0fr]", !open);
-    mobileNav?.classList.toggle("opacity-100", open);
-    mobileNav?.classList.toggle("opacity-0", !open);
+    header?.classList.toggle("menu-open", open);
+    if (mobileNav) mobileNav.hidden = !open;
+    document.documentElement.style.overflow = open ? "hidden" : "";
   };
 
-  toggle?.addEventListener("click", () => setOpen(!open));
-  mobileNav?.querySelectorAll(".nav-link").forEach((a) =>
-    a.addEventListener("click", () => setOpen(false))
-  );
+  toggle?.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  mobileNav?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
 </script>
 
 <style>
-  #nav-toggle.nav-open .nav-bar:nth-child(1) {
-    translate: -50% 0px;
+  .site-bar {
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+  }
+  .site-header.is-scrolled .site-bar,
+  .site-header.menu-open .site-bar {
+    background: color-mix(in srgb, var(--color-obsidian) 92%, transparent);
+    border-bottom-color: color-mix(in srgb, var(--color-bronze-dark) 80%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-item {
+    position: relative;
+    padding: 0.35rem 0;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-parchment-dim);
+    transition: color 0.25s ease;
+  }
+  .nav-item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background: var(--color-gold-bright);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .nav-item:hover,
+  .nav-item.is-current {
+    color: var(--color-gold-bright);
+  }
+  .nav-item:hover::after,
+  .nav-item.is-current::after {
+    transform: scaleX(1);
+  }
+
+  .nav-cta {
+    align-items: center;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--color-gold-dim);
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold-bright);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  .nav-cta:hover {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-obsidian);
+  }
+  .nav-cta:active {
+    transform: translateY(1px);
+  }
+
+  .nav-bar {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 1px;
+    width: 1.4rem;
+    background: currentColor;
+    transition: translate 0.3s ease, rotate 0.3s ease;
+  }
+  .nav-bar--a {
+    translate: -50% -4px;
+  }
+  .nav-bar--b {
+    translate: -50% 4px;
+  }
+  #nav-toggle.nav-open .nav-bar--a {
+    translate: -50% 0;
     rotate: 45deg;
   }
-  #nav-toggle.nav-open .nav-bar:nth-child(2) {
-    opacity: 0;
-  }
-  #nav-toggle.nav-open .nav-bar:nth-child(3) {
-    translate: -50% 0px;
+  #nav-toggle.nav-open .nav-bar--b {
+    translate: -50% 0;
     rotate: -45deg;
+  }
+
+  .mobile-nav {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-obsidian);
+  }
+  .mobile-link {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-bronze-dark) 60%, transparent);
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-parchment);
+    transition: color 0.25s ease;
+  }
+  .mobile-link:hover {
+    color: var(--color-gold-bright);
+  }
+  .mobile-num {
+    width: 2.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--color-gold-dim);
   }
 </style>

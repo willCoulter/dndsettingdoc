@@ -1,89 +1,73 @@
 ---
-import Sigil from "./Sigil.astro";
-
 const year = new Date().getFullYear();
 
 const footerLinks = [
   {
-    heading: "Campaign",
-    links: ["The Lore Codex", "The Living Gods", "Houses & Factions", "The Summons"],
+    heading: "The World",
+    links: [
+      { label: "The Republic", href: "/#lore" },
+      { label: "Caltara", href: "/caltara" },
+      { label: "The Divine Codex", href: "/gods" },
+      { label: "Map of Elderan", href: "/map" },
+    ],
   },
   {
-    heading: "Players",
-    links: ["Character Creation", "Calling Index", "Character Sheet", "House Rules"],
-  },
-  {
-    heading: "Table",
-    links: ["Discord", "Roll20 / VTT", "Session Zero Notes", "Contact the GM"],
+    heading: "Your Character",
+    links: [
+      { label: "Homelands", href: "/#homelands" },
+      { label: "Paths of Power", href: "/#power" },
+      { label: "Houses & Factions", href: "/#factions" },
+      { label: "Major Characters", href: "/#figures" },
+    ],
   },
 ];
 ---
 
-<section class="relative overflow-hidden bg-[var(--color-obsidian)] px-6 py-28 sm:py-36 text-center">
-  <div
-    class="pointer-events-none absolute inset-0 opacity-[0.06]"
-    style="background: radial-gradient(circle at 50% 0%, var(--color-gold) 0%, transparent 55%);"
-    aria-hidden="true"
-  ></div>
-
-  <div class="relative mx-auto max-w-2xl">
-    <p class="eyebrow">The Table Awaits</p>
-    <h2 class="mt-5 font-display text-4xl sm:text-6xl text-gold-gradient tracking-wide leading-tight">
-      Your Name Belongs<br />in the Chronicle
-    </h2>
-    <Sigil class="mt-8" />
-    <p class="mt-8 text-lg text-[var(--color-parchment-dim)] leading-relaxed">
-      A republic can crack in an evening at this table. Bring a character, a
-      grudge, or just your curiosity &mdash; Caltara will provide the rest.
-    </p>
-
-    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
-      <a
-        href="#creation"
-        class="inline-flex items-center gap-3 border border-[var(--color-gold)] bg-[var(--color-gold)] px-9 py-3.5 font-display text-sm tracking-[0.2em] uppercase text-[var(--color-obsidian)] hover:bg-[var(--color-gold-bright)] hover:border-[var(--color-gold-bright)] transition-colors"
-      >
-        Begin Your Legend
-      </a>
-      <a
-        href="#"
-        class="inline-flex items-center gap-3 border border-[var(--color-parchment-dim)]/50 px-9 py-3.5 font-display text-sm tracking-[0.2em] uppercase text-[var(--color-parchment)] hover:border-[var(--color-gold)] hover:text-[var(--color-gold-bright)] transition-colors"
-      >
-        Join the Discord
-      </a>
+<section class="relative overflow-hidden border-t border-[var(--color-bronze-dark)] bg-[var(--color-obsidian)] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+  <div class="mx-auto grid max-w-[90rem] gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+    <div>
+      <p class="chapter-mark"><span class="numeral">Finis</span><span class="rule" aria-hidden="true"></span><span>The table awaits</span></p>
+      <h2 class="mt-5 max-w-4xl font-display text-5xl uppercase leading-[0.95] tracking-[0.05em] sm:text-7xl">
+        <span class="text-shimmer">Your name belongs in the chronicle</span>
+      </h2>
+      <p class="mt-7 max-w-xl text-lg leading-relaxed text-[var(--color-parchment-dim)]">
+        A republic can crack in an evening at this table. Bring a character, a
+        grudge, or just your curiosity. Caltara will provide the rest.
+      </p>
+    </div>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <a href="/#homelands" class="btn btn-primary">Choose a Homeland <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <a href="/gods" class="btn btn-ghost">Browse the Gods</a>
     </div>
   </div>
 </section>
 
-<footer class="relative border-t border-[var(--color-bronze-dark)] bg-[var(--color-obsidian-light)] px-6 pt-20 pb-10">
-  <div class="mx-auto max-w-6xl">
-    <div class="grid gap-12 sm:grid-cols-2 md:grid-cols-4">
+<footer class="relative border-t border-[var(--color-bronze-dark)] bg-[var(--color-obsidian-light)] px-5 pb-10 pt-16 sm:px-8 lg:px-12">
+  <div class="mx-auto max-w-[90rem]">
+    <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
       <div>
-        <a href="#top" class="flex items-center gap-3">
-          <svg width="26" height="26" viewBox="0 0 30 30" class="text-[var(--color-gold)] shrink-0">
-            <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <a href="/#top" class="inline-flex items-center gap-3">
+          <svg width="22" height="22" viewBox="0 0 30 30" class="shrink-0 text-[var(--color-gold)]" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.2">
               <rect x="3" y="3" width="24" height="24" transform="rotate(45 15 15)" />
               <circle cx="15" cy="15" r="3.5" />
             </g>
           </svg>
-          <span class="font-display text-lg tracking-roman text-[var(--color-parchment)]">ELDERAN</span>
+          <span class="font-display text-base font-semibold tracking-[0.32em] text-[var(--color-parchment)]">ELDERAN</span>
         </a>
-        <p class="mt-4 text-sm text-[var(--color-parchment-dim)] leading-relaxed max-w-[20rem]">
-          A homebrew fantasy-Roman campaign &mdash; chronicles, character
-          creation, and dispatches from the table.
+        <p class="mt-4 max-w-[22rem] text-sm leading-relaxed text-[var(--color-parchment-dim)]">
+          A homebrew fantasy-Roman campaign for Dungeons &amp; Dragons 5e: lore,
+          gods, homelands and character resources for the table.
         </p>
       </div>
 
       {footerLinks.map((col) => (
         <div>
-          <h4 class="font-display text-xs tracking-[0.25em] uppercase text-[var(--color-gold-dim)]">
-            {col.heading}
-          </h4>
+          <h3 class="font-display text-xs uppercase tracking-[0.25em] text-[var(--color-gold-dim)]">{col.heading}</h3>
           <ul class="mt-5 space-y-3">
             {col.links.map((l) => (
               <li>
-                <a href="#" class="text-sm text-[var(--color-parchment-dim)] hover:text-[var(--color-gold-bright)] transition-colors">
-                  {l}
-                </a>
+                <a href={l.href} class="footer-link">{l.label}</a>
               </li>
             ))}
           </ul>
@@ -91,13 +75,26 @@ const footerLinks = [
       ))}
     </div>
 
-    <div class="mt-16 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[var(--color-bronze-dark)]/60 pt-8">
-      <p class="text-xs tracking-wide text-[var(--color-parchment-dim)]/70">
+    <div class="mt-16 flex flex-col justify-between gap-4 border-t border-[var(--color-bronze-dark)]/60 pt-8 sm:flex-row sm:items-center">
+      <p class="text-xs tracking-wide text-[var(--color-parchment-dim)]/80">
         &copy; {year} Elderan Campaign. For private table use only.
       </p>
-      <p class="font-display text-[0.65rem] tracking-[0.3em] uppercase text-[var(--color-gold-dim)]">
+      <p class="font-display text-[0.65rem] uppercase tracking-[0.3em] text-[var(--color-gold-dim)]">
         Ad Astra Per Aspera
       </p>
     </div>
   </div>
 </footer>
+
+<style>
+  .footer-link {
+    font-size: 0.95rem;
+    color: var(--color-parchment-dim);
+    background: linear-gradient(var(--color-gold-bright), var(--color-gold-bright)) left bottom / 0 1px no-repeat;
+    transition: color 0.25s ease, background-size 0.35s ease;
+  }
+  .footer-link:hover {
+    color: var(--color-gold-bright);
+    background-size: 100% 1px;
+  }
+</style>

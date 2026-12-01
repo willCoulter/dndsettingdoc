@@ -1,8 +1,8 @@
 ---
-import Sigil from "./Sigil.astro";
+import ChapterHead from "./ChapterHead.astro";
 import HomelandRow from "./HomelandRow.astro";
 
-import caltaraImg from "../assets/Caltara.png";
+import caltaraImg from "../assets/CaltaraCity.jpg";
 import luthmarImg from "../assets/locations/luthmar.jpg";
 import ellurImg from "../assets/locations/Ellur.jpg";
 import pharstImg from "../assets/locations/pharst.jpg";
@@ -172,59 +172,60 @@ const newWorld = homelands.filter((h) => h.world === "new");
 const oldWorld = homelands.filter((h) => h.world === "old");
 ---
 
-<section id="homelands" class="relative bg-[var(--color-obsidian-light)] bg-grain py-28 sm:py-36">
-  <div class="mx-auto max-w-6xl px-6 text-center">
-    <p class="eyebrow">Choose Your Origin</p>
-    <h2 class="mt-4 font-display text-4xl sm:text-5xl text-[var(--color-parchment)] tracking-wide">
-      Homelands of <span class="text-gold-gradient">Elderan</span>
-    </h2>
-    <Sigil class="mt-7" />
-    <p class="mt-8 mx-auto max-w-2xl text-[var(--color-parchment-dim)] text-lg leading-relaxed">
-      See where each homeland sits on the <a href="/map" class="text-[var(--color-gold-bright)] hover:underline">map of Elderan</a>.
-    </p>
-  </div>
+<section id="homelands" class="relative bg-[var(--color-obsidian-light)] bg-grain px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+  <div class="relative mx-auto max-w-[90rem]">
+    <ChapterHead numeral="IV" label="Choose your origin" title="Homelands of Elderan">
+      Fourteen places a character can call home, from the Republic's own
+      coast to the old-world kingdoms beyond the Sea of Bones. See where each
+      one sits on the <a href="/map" class="text-[var(--color-gold-bright)] underline decoration-[var(--color-gold-dim)] underline-offset-4 hover:decoration-[var(--color-gold-bright)]">map of Elderan</a>.
+    </ChapterHead>
 
-  <div class="mt-20">
-    <div class="mx-auto max-w-6xl px-6 text-center">
-      <p class="eyebrow text-[var(--color-gold-bright)]">Where the Campaign Begins</p>
-      <h3 class="mt-3 font-display text-3xl sm:text-4xl text-[var(--color-parchment)] tracking-wide">
-        The New World
-      </h3>
-    </div>
-    <div class="mt-12 divide-y divide-[var(--color-bronze-dark)]/60 border-y border-[var(--color-bronze-dark)]/60">
-      {newWorld.map((h, i) => (
-        <HomelandRow
-          name={h.name}
-          epithet={h.epithet}
-          image={h.image}
-          demo={h.demo}
-          hook={h.hook}
-          closer={h.closer}
-          index={i}
-        />
-      ))}
-    </div>
-  </div>
-
-  <div class="mt-24">
-    <div class="mx-auto max-w-6xl px-6 text-center">
-      <p class="eyebrow">Where Every Bloodline Started</p>
-      <h3 class="mt-3 font-display text-3xl sm:text-4xl text-[var(--color-parchment)] tracking-wide">
-        The Old World
-      </h3>
-    </div>
-    <div class="mt-12 divide-y divide-[var(--color-bronze-dark)]/60 border-y border-[var(--color-bronze-dark)]/60">
-      {oldWorld.map((h, i) => (
-        <HomelandRow
-          name={h.name}
-          epithet={h.epithet}
-          image={h.image}
-          demo={h.demo}
-          hook={h.hook}
-          closer={h.closer}
-          index={i}
-        />
-      ))}
-    </div>
+    {[
+      { key: "new", title: "The New World", label: "Where the campaign begins", list: newWorld },
+      { key: "old", title: "The Old World", label: "Where every bloodline started", list: oldWorld },
+    ].map((group, gi) => (
+      <div class={gi === 0 ? "mt-14" : "mt-24"}>
+        <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+          <h3 class="font-display text-3xl uppercase tracking-[0.06em] text-[var(--color-parchment)] sm:text-4xl">
+            {group.title}
+          </h3>
+          <p class="font-display text-xs uppercase tracking-[0.3em] text-[var(--color-gold)]">
+            {group.label} &middot; {group.list.length} lands
+          </p>
+        </div>
+        <div class="homeland-grid mt-8">
+          {group.list.map((h, i) => (
+            <HomelandRow
+              name={h.name}
+              epithet={h.epithet}
+              image={h.image}
+              demo={h.demo}
+              hook={h.hook}
+              closer={h.closer}
+              index={i}
+              lead={i === 0}
+            />
+          ))}
+        </div>
+      </div>
+    ))}
   </div>
 </section>
+
+<style>
+  .homeland-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 720px) {
+    .homeland-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .homeland-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+</style>

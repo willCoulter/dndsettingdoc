@@ -1,75 +1,123 @@
 ---
-import Sigil from "./Sigil.astro";
+import ChapterHead from "./ChapterHead.astro";
 
 const factions = [
   {
     name: "The Open Senate",
-    motto: "“Trace the Vote, Trace the Name”",
+    motto: "“Trace the vote, trace the name.”",
     color: "var(--color-gold)",
     desc: "Eighteen seats, rotating elections, and ledgers any citizen may read. The Republic at its most sincere — and its most outvoted.",
   },
   {
     name: "The Closed Senate",
-    motto: "“The Covenant Does Not Explain Itself”",
+    motto: "“The Covenant does not explain itself.”",
     color: "var(--color-blood-bright)",
     desc: "Three seats, three names, no election in two hundred years. They can veto what the people pass, on authority no one has been shown.",
   },
   {
     name: "Caelindor's Legion",
-    motto: "“Equal Rank, Equal Line”",
+    motto: "“Equal rank, equal line.”",
     color: "var(--color-verdigris)",
     desc: "The northern command holding the Vorthani frontier, every race paid and ranked the same. Recalled by the Senate. Still not home.",
   },
   {
     name: "The Guild Houses",
-    motto: "“Belonging Has a Waiting List”",
+    motto: "“Belonging has a waiting list.”",
     color: "var(--color-parchment-dim)",
     desc: "Property, residency, a guild seal — that's the whole price of standing, the Republic says. The old central districts decide how long that's true.",
   },
 ];
 ---
 
-<section id="factions" class="relative bg-marble bg-grain py-28 sm:py-36 px-6">
-  <div class="mx-auto max-w-6xl">
-    <div class="text-center">
-      <p class="eyebrow">Powers of the Republic</p>
-      <h2 class="mt-4 font-display text-4xl sm:text-5xl text-[var(--color-parchment)] tracking-wide">
-        Houses &amp; <span class="text-gold-gradient">Factions</span>
-      </h2>
-      <Sigil class="mt-7" />
-      <p class="mt-8 mx-auto max-w-2xl text-[var(--color-parchment-dim)] text-lg leading-relaxed">
-        No seat in Caltara goes unwatched. Choose where your loyalty bends
-        &mdash; or burn it at both ends.
-      </p>
-    </div>
+<section id="factions" class="relative bg-marble bg-grain px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+  <div class="relative mx-auto max-w-[90rem]">
+    <ChapterHead numeral="VII" label="Powers of the Republic" title="Houses &amp; Factions">
+      No seat in Caltara goes unwatched. Choose where your loyalty bends, or
+      burn it at both ends.
+    </ChapterHead>
 
-    <div class="mt-16 grid gap-6 sm:grid-cols-2">
+    <ol class="ledger">
       {factions.map((f, i) => (
-        <div
-          class="group relative panel-carved glow-hover p-8 overflow-hidden animate-rise"
-          style={`animation-delay: ${0.08 + i * 0.1}s`}
-        >
-          <span class="corner-ornament tl"></span>
-          <span class="corner-ornament tr"></span>
-          <span class="corner-ornament bl"></span>
-          <span class="corner-ornament br"></span>
-          <span
-            class="absolute left-0 top-0 h-full w-[3px] transition-[width] duration-300 group-hover:w-[5px]"
-            style={`background:${f.color};`}
-          ></span>
-
-          <div class="flex items-start justify-between gap-4">
-            <h3 class="font-display text-2xl text-[var(--color-parchment)] tracking-wide">
-              {f.name}
-            </h3>
-            <svg width="20" height="20" viewBox="0 0 20 20" class="shrink-0 mt-1" style={`color:${f.color}`}>
-              <rect x="2" y="2" width="16" height="16" fill="none" stroke="currentColor" transform="rotate(45 10 10)" />
-            </svg>
+        <li class="ledger-row" style={`--c:${f.color}`}>
+          <svg class="ledger-banner" viewBox="0 0 40 64" aria-hidden="true">
+            <path d="M2 2h36v58l-18-12L2 60z" fill="var(--c)" fill-opacity="0.16" stroke="var(--c)" stroke-width="1.2" />
+            <path d="M20 16l7 7-7 7-7-7z" fill="none" stroke="var(--c)" stroke-width="1.2" />
+          </svg>
+          <div>
+            <p class="ledger-num">{["I", "II", "III", "IV"][i]}</p>
+            <h3 class="ledger-name">{f.name}</h3>
+            <p class="ledger-motto">{f.motto}</p>
           </div>
-          <p class="mt-1 font-display text-sm italic" style={`color:${f.color}`}>{f.motto}</p>
-          <p class="mt-4 text-[var(--color-parchment-dim)] leading-relaxed">{f.desc}</p>
-        </div>
+          <p class="ledger-desc">{f.desc}</p>
+        </li>
       ))}
-    </div>
+    </ol>
   </div>
 </section>
+
+<style>
+  .ledger {
+    margin-top: 1rem;
+  }
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.5rem 1.5rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-bronze-dark) 70%, transparent);
+  }
+  @media (min-width: 900px) {
+    .ledger-row {
+      grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+      padding: 2.5rem 0;
+    }
+  }
+  .ledger-banner {
+    width: 2.5rem;
+    height: auto;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .ledger-row:hover .ledger-banner {
+    transform: translateY(3px);
+  }
+  .ledger-num {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--color-gold-dim);
+  }
+  .ledger-name {
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.6rem);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.05;
+    color: var(--color-parchment);
+    transition: color 0.3s ease;
+  }
+  .ledger-row:hover .ledger-name {
+    color: var(--color-gold-bright);
+  }
+  .ledger-motto {
+    margin-top: 0.6rem;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--c);
+  }
+  .ledger-desc {
+    grid-column: 2;
+    max-width: 34rem;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: var(--color-parchment-dim);
+  }
+  @media (min-width: 900px) {
+    .ledger-desc {
+      grid-column: 3;
+      padding-top: 1.4rem;
+    }
+  }
+</style>

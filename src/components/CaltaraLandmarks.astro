@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import Sigil from "./Sigil.astro";
-import caltaraCity from "../assets/CaltaraCity.jpg";
+import ChapterHead from "./ChapterHead.astro";
+import caltara from "../assets/Caltara.png";
 
 const landmarks = [
   {
@@ -23,39 +23,42 @@ const landmarks = [
 ];
 ---
 
-<section id="landmarks" class="relative w-full overflow-hidden bg-[var(--color-obsidian)] py-28 sm:py-36 px-6">
+<section id="landmarks" class="relative w-full overflow-hidden bg-[var(--color-obsidian)] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
   <Image
-    src={caltaraCity}
+    src={caltara}
     alt=""
     aria-hidden="true"
-    class="absolute inset-0 h-full w-full object-cover object-[70%_30%]"
-    widths={[640, 1024, 1294]}
+    class="absolute inset-0 h-full w-full object-cover object-[60%_35%]"
+    widths={[640, 1024, 1600, 2396]}
     sizes="100vw"
   />
-  <div class="absolute inset-0 bg-[var(--color-obsidian)]/55"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-obsidian)] via-[var(--color-obsidian)]/50 to-[var(--color-obsidian)]/35"></div>
+  <div class="absolute inset-0 bg-[var(--color-obsidian)]/60"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-obsidian)] via-[var(--color-obsidian)]/40 to-[var(--color-obsidian)]/70"></div>
   <div class="absolute inset-0 bg-grain"></div>
 
-  <div class="relative mx-auto max-w-6xl">
-    <div class="text-center">
-      <p class="eyebrow">What Every Caltaran Points To</p>
-      <h2 class="mt-4 font-display text-4xl sm:text-5xl text-[var(--color-parchment)] tracking-wide">
-        Landmarks of <span class="text-gold-gradient">the Capital</span>
-      </h2>
-      <Sigil class="mt-7" />
-    </div>
+  <div class="relative mx-auto max-w-[90rem]">
+    <ChapterHead numeral="III" label="What every Caltaran points to" title="Landmarks of the Capital" />
 
-    <div class="mt-16 grid gap-6 sm:gap-8 md:grid-cols-2">
+    <div class="mt-12 grid gap-px border border-[var(--color-bronze-dark)] bg-[var(--color-bronze-dark)] md:grid-cols-2">
       {landmarks.map((l, i) => (
-        <div class="panel-carved glow-hover p-8 animate-rise" style={`animation-delay: ${0.08 + i * 0.1}s`}>
-          <span class="corner-ornament tl"></span>
-          <span class="corner-ornament tr"></span>
-          <span class="corner-ornament bl"></span>
-          <span class="corner-ornament br"></span>
-          <h3 class="font-display text-2xl text-[var(--color-gold-bright)] tracking-wide">{l.name}</h3>
-          <p class="mt-4 text-[var(--color-parchment-dim)] leading-relaxed">{l.body}</p>
-        </div>
+        <article class="landmark">
+          <p class="font-display text-[0.7rem] tracking-[0.3em] text-[var(--color-gold-dim)]">{["I", "II", "III", "IV"][i]}</p>
+          <h3 class="mt-2 font-display text-2xl uppercase tracking-[0.05em] text-[var(--color-parchment)] sm:text-3xl">{l.name}</h3>
+          <p class="mt-4 leading-relaxed text-[var(--color-parchment-dim)]">{l.body}</p>
+        </article>
       ))}
     </div>
   </div>
 </section>
+
+<style>
+  .landmark {
+    padding: clamp(1.75rem, 3vw, 2.75rem);
+    background: color-mix(in srgb, var(--color-obsidian) 86%, transparent);
+    backdrop-filter: blur(6px);
+    transition: background-color 0.35s ease;
+  }
+  .landmark:hover {
+    background: color-mix(in srgb, var(--color-charcoal) 92%, transparent);
+  }
+</style>

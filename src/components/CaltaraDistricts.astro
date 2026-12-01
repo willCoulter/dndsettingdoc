@@ -1,5 +1,5 @@
 ---
-import Sigil from "./Sigil.astro";
+import ChapterHead from "./ChapterHead.astro";
 
 const districts = [
   {
@@ -48,53 +48,83 @@ const towns = [
 ];
 ---
 
-<section id="districts" class="relative bg-marble bg-grain py-28 sm:py-36 px-6">
-  <div class="mx-auto max-w-6xl">
-    <div class="text-center">
-      <p class="eyebrow">Within the Walls, and Past Them</p>
-      <h2 class="mt-4 font-display text-4xl sm:text-5xl text-[var(--color-parchment)] tracking-wide">
-        Districts &amp; <span class="text-gold-gradient">Towns</span>
-      </h2>
-      <Sigil class="mt-7" />
-      <p class="mt-8 mx-auto max-w-2xl text-[var(--color-parchment-dim)] text-lg leading-relaxed">
-        Caltara isn't one city so much as five that agreed to share a
-        harbor, plus the towns that keep it fed, supplied, and reinforced.
-      </p>
-    </div>
+<section id="districts" class="relative bg-marble bg-grain px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+  <div class="relative mx-auto max-w-[90rem]">
+    <ChapterHead numeral="I" label="Within the walls, and past them" title="Districts &amp; Towns">
+      Caltara isn't one city so much as five that agreed to share a harbour,
+      plus the towns that keep it fed, supplied, and reinforced.
+    </ChapterHead>
 
-    <div class="mt-16 grid gap-6 sm:gap-8 md:grid-cols-3">
+    <ol class="gazetteer mt-4">
       {districts.map((d, i) => (
-        <div class="panel-carved glow-hover p-8 animate-rise" style={`animation-delay: ${0.08 + i * 0.08}s`}>
-          <span class="corner-ornament tl"></span>
-          <span class="corner-ornament tr"></span>
-          <span class="corner-ornament bl"></span>
-          <span class="corner-ornament br"></span>
-          <p class="font-display text-xs tracking-[0.25em] uppercase text-[var(--color-gold-dim)]">{d.tag}</p>
-          <h3 class="mt-3 font-display text-2xl text-[var(--color-gold-bright)] tracking-wide">{d.name}</h3>
-          <p class="mt-4 text-[var(--color-parchment-dim)] leading-relaxed">{d.body}</p>
-        </div>
+        <li class="gz-entry">
+          <p class="gz-num">{["I", "II", "III", "IV", "V"][i]}</p>
+          <h3 class="gz-name">{d.name}</h3>
+          <p class="gz-tag">{d.tag}</p>
+          <p class="gz-body">{d.body}</p>
+        </li>
       ))}
-    </div>
+    </ol>
 
-    <div class="mt-20 text-center">
-      <p class="eyebrow">Beyond the Wards</p>
-      <h3 class="mt-3 font-display text-3xl sm:text-4xl text-[var(--color-parchment)] tracking-wide">
-        The Satellite Towns
-      </h3>
+    <div class="mt-20 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-[var(--color-bronze-dark)]/70 pb-5">
+      <h3 class="font-display text-3xl uppercase tracking-[0.06em] text-[var(--color-parchment)] sm:text-4xl">The Satellite Towns</h3>
+      <p class="font-display text-xs uppercase tracking-[0.3em] text-[var(--color-gold)]">Beyond the wards &middot; {towns.length} towns</p>
     </div>
-
-    <div class="mt-12 grid gap-6 sm:gap-8 md:grid-cols-3">
-      {towns.map((t, i) => (
-        <div class="panel-carved glow-hover p-8 animate-rise" style={`animation-delay: ${0.08 + i * 0.08}s`}>
-          <span class="corner-ornament tl"></span>
-          <span class="corner-ornament tr"></span>
-          <span class="corner-ornament bl"></span>
-          <span class="corner-ornament br"></span>
-          <p class="font-display text-xs tracking-[0.25em] uppercase text-[var(--color-gold-dim)]">{t.tag}</p>
-          <h3 class="mt-3 font-display text-2xl text-[var(--color-gold-bright)] tracking-wide">{t.name}</h3>
-          <p class="mt-4 text-[var(--color-parchment-dim)] leading-relaxed">{t.body}</p>
-        </div>
+    <ol class="gazetteer gazetteer--towns">
+      {towns.map((t) => (
+        <li class="gz-entry">
+          <h3 class="gz-name">{t.name}</h3>
+          <p class="gz-tag">{t.tag}</p>
+          <p class="gz-body">{t.body}</p>
+        </li>
       ))}
-    </div>
+    </ol>
   </div>
 </section>
+
+<style>
+  .gazetteer {
+    display: grid;
+    column-gap: 3rem;
+  }
+  @media (min-width: 720px) {
+    .gazetteer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1100px) {
+    .gazetteer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .gz-entry {
+    padding: 2.25rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-bronze-dark) 60%, transparent);
+  }
+  .gz-num {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--color-gold-dim);
+  }
+  .gz-name {
+    margin-top: 0.4rem;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    color: var(--color-parchment);
+    transition: color 0.3s ease;
+  }
+  .gz-entry:hover .gz-name { color: var(--color-gold-bright); }
+  .gz-tag {
+    margin-top: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+  .gz-body {
+    margin-top: 1rem;
+    line-height: 1.65;
+    color: var(--color-parchment-dim);
+  }
+</style>

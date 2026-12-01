@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import Sigil from "./Sigil.astro";
+import ChapterHead from "./ChapterHead.astro";
 
 import parchmentImg from "../assets/ParachmentTexture.jpg";
 
@@ -448,12 +448,13 @@ const toRoman = (n: number) => {
   return result;
 };
 
-const sections = pantheons.map((p) => {
+const sections = pantheons.map((p, pi) => {
   const [headBefore, headAfter] = p.heading.split("{}");
   return {
     ...p,
     headBefore,
     headAfter,
+    chapter: toRoman(pi + 1),
     gods: p.gods.map((g, i) => ({
       ...g,
       id: g.name.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, ""),
@@ -487,32 +488,34 @@ const godCss = allGods
 
 <section
   id="codex"
-  class="relative bg-marble bg-grain py-28 sm:py-36 px-4 sm:px-6 overflow-x-clip"
+  class="relative bg-marble bg-grain px-5 pb-24 pt-32 sm:px-8 sm:pb-32 sm:pt-40 lg:px-12 overflow-x-clip"
 >
-  <div class="mx-auto max-w-7xl">
-    <div class="text-center animate-rise">
-      <p class="eyebrow">Faiths of the World</p>
-      <h1
-        class="mt-4 font-display text-4xl sm:text-6xl text-[var(--color-parchment)] tracking-wide"
-      >
-        The <span class="text-gold-gradient">Divine</span> Codex
-      </h1>
-      <Sigil class="mt-7" />
-      <p
-        class="mt-8 mx-auto max-w-2xl text-[var(--color-parchment-dim)] text-lg leading-relaxed"
-      >
+  <div class="mx-auto max-w-[90rem]">
+    <header class="chapter-head">
+      <div>
+        <p class="chapter-mark">
+          <span class="numeral">Codex</span>
+          <span class="rule" aria-hidden="true"></span>
+          <span>Faiths of the world</span>
+        </p>
+        <h1 class="chapter-title codex-title">The Divine Codex</h1>
+      </div>
+      <div class="chapter-intro">
         The Living Gods hold the Republic, but they do not hold the world.
         State faiths, fey courts, warrior cults, and religions older than the
         First Age all claim their share of mortal devotion, and some claim a
-        great deal more. Gathered here are the pantheons of Elderan as the
-        codex-keepers of Caltara record them.
-      </p>
-      <p
-        class="mt-3 font-display text-sm tracking-wide uppercase text-[var(--color-gold-dim)] animate-flicker"
-      >
-        Choose a card to open its entry in the codex
-      </p>
-    </div>
+        great deal more. Choose a card to open its entry.
+      </div>
+    </header>
+
+    <nav class="codex-index mt-8" aria-label="Pantheons">
+      {sections.map((s) => (
+        <a href={`#${s.id}`} class="codex-index-link">
+          <span class="codex-index-num">{s.chapter}</span>
+          {s.headBefore}{s.goldWord}{s.headAfter}
+        </a>
+      ))}
+    </nav>
 
     <!-- default: nothing selected -->
     <input
@@ -523,23 +526,19 @@ const godCss = allGods
       checked
     />
 
-    <div class="codex-layout mt-16 sm:mt-20">
+    <div class="codex-layout mt-14 sm:mt-16">
       <div class="codex-sections">
         {
           sections.map((s) => (
-            <div id={s.id} class="codex-section animate-rise">
-              <div class="text-center">
-                <p class="eyebrow">{s.eyebrow}</p>
-                <h2 class="mt-3 font-display text-3xl sm:text-4xl text-[var(--color-parchment)] tracking-wide">
-                  {s.headBefore}
-                  <span class="text-gold-gradient">{s.goldWord}</span>
-                  {s.headAfter}
-                </h2>
-                <Sigil class="mt-5" />
-                <p class="mt-6 mx-auto max-w-2xl text-[var(--color-parchment-dim)] leading-relaxed">
-                  {s.intro}
-                </p>
-              </div>
+            <div id={s.id} class="codex-section">
+              <ChapterHead
+                class="chapter-head--stack"
+                numeral={s.chapter}
+                label={s.eyebrow}
+                title={`${s.headBefore}${s.goldWord}${s.headAfter}`}
+              >
+                {s.intro}
+              </ChapterHead>
 
               <div class="codex-grid mt-9">
                 {s.gods.map((g) =>
@@ -1348,5 +1347,38 @@ const godCss = allGods
     body:has(#codex .god-radio:checked:not(.god-radio--none)) {
       overflow: hidden;
     }
+  }
+</style>
+
+<style>
+  .codex-title {
+    font-size: clamp(3rem, 7vw, 6.5rem);
+  }
+  .codex-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+  }
+  .codex-index-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.3rem 0;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-parchment-dim);
+    background: linear-gradient(var(--color-gold-bright), var(--color-gold-bright)) left bottom / 0 1px no-repeat;
+    transition: color 0.25s ease, background-size 0.35s ease;
+  }
+  .codex-index-link:hover {
+    color: var(--color-gold-bright);
+    background-size: 100% 1px;
+  }
+  .codex-index-num {
+    color: var(--color-gold-dim);
+    letter-spacing: 0.1em;
   }
 </style>

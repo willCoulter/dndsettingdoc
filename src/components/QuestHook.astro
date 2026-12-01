@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import Sigil from "./Sigil.astro";
+import ChapterHead from "./ChapterHead.astro";
 import parchment from "../assets/ParachmentTexture.jpg";
 import lysander from "../assets/lysander.jpg";
 import calden from "../assets/calden.jpg";
@@ -8,7 +8,7 @@ import calden from "../assets/calden.jpg";
 
 <section
   id="summons"
-  class="relative bg-[var(--color-obsidian)] bg-grain py-28 sm:py-36 px-6 overflow-hidden min-h-[760px]"
+  class="relative bg-[var(--color-obsidian)] bg-grain py-24 sm:py-32 px-5 sm:px-8 lg:px-12 overflow-hidden min-h-[760px]"
 >
   <div class="quest-figure quest-figure--left" aria-hidden="true">
     <Image
@@ -41,27 +41,14 @@ import calden from "../assets/calden.jpg";
   >
   </div>
 
-  <div class="relative mx-auto max-w-6xl">
-    <div class="text-center">
-      <p class="eyebrow text-[var(--color-gold-bright)]">
-        A Summons From the Senate
-      </p>
-      <h2
-        class="mt-4 font-display text-4xl sm:text-5xl text-[var(--color-parchment)] tracking-wide"
-      >
-        The Silence at <span class="text-gold-gradient">Calden</span>
-      </h2>
-      <Sigil class="mt-7" />
-      <p
-        class="mt-8 mx-auto max-w-2xl text-[var(--color-parchment-dim)] text-lg leading-relaxed"
-      >
-        Every legion Caltara owns stands at the mountain wall, blades turned
-        north against the Vorthani line. The capital has never been thinner.
-        Which is perhaps why no one noticed the silence from Calden.
-      </p>
-    </div>
+  <div class="relative mx-auto max-w-[90rem]">
+    <ChapterHead numeral="IX" label="A summons from the Senate" title="The Silence at Calden">
+      Calden has not missed a report in thirty years. Three weeks ago it
+      stopped answering, and the one senator who noticed is paying strangers
+      to find out why. This is where your story starts.
+    </ChapterHead>
 
-    <div class="mt-16 flex justify-center">
+    <div class="mt-14 flex justify-center">
       <div class="quest-letter relative w-full max-w-xl">
         <Image
           src={parchment}

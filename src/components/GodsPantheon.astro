@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import Sigil from "./Sigil.astro";
+import ChapterHead from "./ChapterHead.astro";
 
 import turakImg from "../assets/gods/turak.jpg";
 import oakheartImg from "../assets/gods/oakheart.jpg";
@@ -210,42 +210,24 @@ const cardCss = cards
 
 <section
   id="gods"
-  class="relative bg-marble bg-grain py-28 sm:py-36 px-6 overflow-hidden"
+  class="relative bg-marble bg-grain py-24 sm:py-32 px-5 sm:px-8 lg:px-12 overflow-hidden"
 >
   <div class="gods-ambient" aria-hidden="true"></div>
 
-  <div class="mx-auto max-w-6xl">
-    <div class="text-center animate-rise">
-      <p class="eyebrow">Gods of a New Age</p>
-      <h2
-        class="mt-4 font-display text-4xl sm:text-5xl text-[var(--color-parchment)] tracking-wide"
-      >
-        The <span class="text-gold-gradient">Living Gods</span>
-      </h2>
-      <Sigil class="mt-7" />
-      <p
-        class="mt-8 mx-auto max-w-2xl text-[var(--color-parchment-dim)] text-lg leading-relaxed"
-      >
-        Thirteen mortals rose up to overthrow the Tyrant God Manus, ascending in
-        victory to become the Pantheon. Across Caltara, people honour and worship
-        these gods throughout their lives, offering prayers and devotion to
-        different deities as the occasion demands. While every culture reveres
-        the Pantheon, the customs, traditions, and favoured deities vary from
-        region to region, and often differ from those recognised by the Caltaran
-        Republic. As you create your character, consider which gods they look to
-        for guidance, protection, or favour, and how those beliefs have shaped
-        their life.
-        <p
-          class="mt-3 text-sm tracking-wide text-[var(--color-gold-dim)] font-display uppercase animate-flicker"
-        >
-          Draw a card to hear their account
-        </p>
-      </p>
-
+  <div class="relative mx-auto max-w-[90rem]">
+    <ChapterHead numeral="III" label="Gods of a new age" title="The Living Gods">
+      Thirteen mortals overthrew the Tyrant God Manus and rose as the
+      Pantheon. Every culture honours them, but which gods a people favour,
+      and how, changes from region to region. Consider which ones your
+      character turns to, and what that has cost them.
+    </ChapterHead>
+    <p class="mt-8 font-display text-xs uppercase tracking-[0.3em] text-[var(--color-gold-dim)] text-center">
+      Draw a card to hear their account
+    </p>
+    <div class="text-center">
       <div
         id="gods-hand"
-        class="god-hand mt-20 sm:mt-24 animate-rise"
-        style="animation-delay: 0.15s;"
+        class="god-hand mt-14 sm:mt-16"
       >
         {
           cards.map((c, i) =>
@@ -529,11 +511,10 @@ const cardCss = cards
 
       <a
         href="/gods"
-        class="mt-12 inline-flex items-center gap-2 rounded-full border border-[var(--color-gold-dim)] px-6 py-2.5 font-display text-[0.72rem] tracking-[0.18em] uppercase text-[var(--color-gold-bright)] hover:bg-[var(--color-gold-dim)]/10 hover:border-[var(--color-gold)] transition-colors animate-rise"
-        style="animation-delay: 0.35s;"
+        class="btn btn-ghost mt-12"
       >
         Open the Divine Codex
-        <span aria-hidden="true">&rarr;</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
       </a>
     </div>
   </div>

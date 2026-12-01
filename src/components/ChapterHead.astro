@@ -1,0 +1,29 @@
+---
+/**
+ * Shared section header: a numbered codex chapter. Left-aligned title, the
+ * intro set beside it on wide screens, one hairline underneath.
+ */
+interface Props {
+  numeral: string;
+  label: string;
+  title: string;
+  class?: string;
+}
+const { numeral, label, title, class: className = "" } = Astro.props;
+---
+
+<header class={`chapter-head ${className}`}>
+  <div>
+    <p class="chapter-mark">
+      <span class="numeral">{numeral}</span>
+      <span class="rule" aria-hidden="true"></span>
+      <span>{label}</span>
+    </p>
+    <h2 class="chapter-title" set:html={title} />
+  </div>
+  {Astro.slots.has("default") && (
+    <div class="chapter-intro">
+      <slot />
+    </div>
+  )}
+</header>
