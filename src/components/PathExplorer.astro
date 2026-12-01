@@ -1,0 +1,453 @@
+---
+import { Image } from "astro:assets";
+import ChapterHead from "./ChapterHead.astro";
+import { paths, tiers } from "../data/powers";
+---
+
+<section id="paths" class="relative bg-[var(--color-obsidian)] bg-grain px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+  <div class="relative mx-auto max-w-[90rem]">
+    <ChapterHead numeral="III" label="Choose where it burns" title="The Twelve Paths">
+      Pick a shard to see its whole tree: three gifts anyone can take, two
+      major powers, a deep power, and the Apotheosis at the top.
+    </ChapterHead>
+
+    <div class="explorer mt-12" data-explorer>
+      <div class="path-tabs" role="tablist" aria-label="Paths of power">
+        {paths.map((p, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${p.id}`}
+            class="path-tab group"
+            aria-controls={`path-${p.id}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+            data-path={p.id}
+            style={`--c:${p.color}`}
+          >
+            <span class="path-tab-img zoom-frame" aria-hidden="true">
+              <Image src={p.image} alt="" widths={[200, 320]} sizes="(min-width: 1024px) 14vw, 30vw" />
+            </span>
+            <span class="path-tab-name">{p.name}</span>
+          </button>
+        ))}
+      </div>
+
+      {paths.map((p, i) => (
+        <article
+          id={`path-${p.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${p.id}`}
+          class:list={["path-panel", { "is-active": i === 0 }]}
+          style={`--c:${p.color}`}
+          tabindex="0"
+        >
+          <header class="path-head">
+            <div class="path-head-img">
+              <Image src={p.image} alt={`The shard of ${p.name}`} widths={[480, 720, 960]} sizes="(min-width: 1024px) 40vw, 100vw" />
+            </div>
+            <div class="path-head-text">
+              <p class="path-epithet">{p.epithet}</p>
+              <h3 class="path-name">{p.name}</h3>
+              <p class="path-blurb" set:html={p.blurb} />
+              <p class="path-role"><span>Plays as</span> {p.role}</p>
+            </div>
+          </header>
+
+          <ol class="tree">
+            {tiers.map((t) => (
+              <li class:list={["tier", `tier--${t.key}`]}>
+                <div class="tier-gate">
+                  <span class="tier-dot" aria-hidden="true"></span>
+                  <p class="tier-label">{t.label}</p>
+                  <p class="tier-req">{t.gate}</p>
+                </div>
+                <div class:list={["tier-nodes", `tier-nodes--${p[t.key].length}`]}>
+                  {p[t.key].map((power) => (
+                    <div class="node">
+                      <h4 class="node-name">{power.name}</h4>
+                      <p class="node-use">{power.use}</p>
+                      <p class="node-text" set:html={power.text} />
+                      {power.options && (
+                        <ul class="node-options">
+                          {power.options.map((o) => (
+                            <li><strong>{o.label}.</strong> <span set:html={o.text} /></li>
+                          ))}
+                        </ul>
+                      )}
+                      {power.at9 && (
+                        <p class="node-extra"><span>9th level</span> <span set:html={power.at9} /></p>
+                      )}
+                      {power.passive && (
+                        <p class="node-extra"><span>Passive</span> <span set:html={power.passive} /></p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-explorer]");
+  if (root) {
+    root.classList.add("is-enhanced");
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+
+    const select = (id: string, focus = false) => {
+      const tab = tabs.find((t) => t.dataset.path === id);
+      if (!tab) return false;
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((p) => p.classList.toggle("is-active", p.id === `path-${id}`));
+      if (focus) tab.focus();
+      return true;
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => {
+        select(tab.dataset.path!);
+        history.replaceState(null, "", `#path-${tab.dataset.path}`);
+      });
+      tab.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (step) {
+          e.preventDefault();
+          const next = tabs[(i + step + tabs.length) % tabs.length];
+          select(next.dataset.path!, true);
+        } else if (e.key === "Home" || e.key === "End") {
+          e.preventDefault();
+          select(tabs[e.key === "Home" ? 0 : tabs.length - 1].dataset.path!, true);
+        }
+      });
+    });
+
+    const fromHash = () => {
+      const m = location.hash.match(/^#path-([a-z]+)$/);
+      if (m && select(m[1])) root.scrollIntoView({ block: "start" });
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+  }
+</script>
+
+<style>
+  .explorer {
+    scroll-margin-top: 5rem;
+  }
+  .path-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  @media (min-width: 640px) {
+    .path-tabs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .path-tabs {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+  }
+  .path-tab {
+    position: relative;
+    display: block;
+    text-align: left;
+    border: 1px solid var(--color-bronze-dark);
+    background: var(--color-obsidian-light);
+    cursor: pointer;
+    transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .path-tab:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--c) 70%, var(--color-bronze-dark));
+  }
+  .path-tab:active {
+    transform: translateY(0);
+  }
+  .path-tab[aria-selected="true"] {
+    border-color: var(--c);
+    box-shadow: inset 0 -3px 0 var(--c);
+  }
+  .path-tab-img {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+  }
+  .path-tab-img :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.6) brightness(0.7);
+    transition: filter 0.4s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .path-tab:hover .path-tab-img :global(img),
+  .path-tab[aria-selected="true"] .path-tab-img :global(img) {
+    filter: none;
+  }
+  .path-tab-name {
+    display: block;
+    padding: 0.6rem 0.75rem 0.7rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-parchment-dim);
+  }
+  .path-tab[aria-selected="true"] .path-tab-name,
+  .path-tab:hover .path-tab-name {
+    color: var(--color-parchment);
+  }
+  /* Without JavaScript the tablist is just decoration; every tree shows. */
+  .explorer:not(.is-enhanced) .path-tabs {
+    display: none;
+  }
+
+  .path-panel {
+    margin-top: 2.5rem;
+    outline: none;
+  }
+  .explorer.is-enhanced .path-panel:not(.is-active) {
+    display: none;
+  }
+  .explorer:not(.is-enhanced) .path-panel + .path-panel {
+    margin-top: 6rem;
+  }
+
+  .path-head {
+    display: grid;
+    border: 1px solid var(--color-bronze-dark);
+    background: var(--color-obsidian-light);
+  }
+  @media (min-width: 900px) {
+    .path-head {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+  }
+  .path-head-img {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-bronze-dark);
+  }
+  @media (min-width: 900px) {
+    .path-head-img {
+      aspect-ratio: auto;
+      min-height: 20rem;
+      border-bottom: 0;
+      border-right: 1px solid var(--color-bronze-dark);
+    }
+  }
+  .path-head-img :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .path-head-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+  .path-epithet {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--c);
+  }
+  .path-name {
+    margin-top: 0.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-parchment);
+  }
+  .path-blurb {
+    margin-top: 1.25rem;
+    max-width: 36rem;
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: var(--color-parchment-dim);
+  }
+  .path-role {
+    margin-top: 1.5rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-bronze-dark) 70%, transparent);
+    line-height: 1.55;
+    color: var(--color-parchment);
+  }
+  .path-role span {
+    margin-right: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--c);
+  }
+
+  /* The tree: a spine down the left, one row per tier. */
+  .tree {
+    position: relative;
+    margin-top: 2.5rem;
+  }
+  .tree::before {
+    content: "";
+    position: absolute;
+    left: 0.45rem;
+    top: 0.75rem;
+    bottom: 3rem;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--color-bronze-dark), var(--c));
+  }
+  .tier {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    padding: 0 0 2.5rem 2.25rem;
+  }
+  @media (min-width: 1024px) {
+    .tier {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+  .tier-dot {
+    position: absolute;
+    left: 0;
+    top: 0.3rem;
+    width: 0.95rem;
+    height: 0.95rem;
+    transform: rotate(45deg);
+    border: 1px solid var(--c);
+    background: var(--color-obsidian);
+  }
+  .tier--apotheosis .tier-dot {
+    background: var(--c);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent);
+  }
+  .tier-label {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-parchment);
+  }
+  .tier-req {
+    margin-top: 0.3rem;
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-gold-dim);
+  }
+  .tier-nodes {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 768px) {
+    .tier-nodes--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .tier-nodes--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .node {
+    border: 1px solid var(--color-bronze-dark);
+    background: linear-gradient(180deg, var(--color-charcoal), var(--color-obsidian-light));
+    padding: 1.4rem 1.5rem 1.5rem;
+    transition: border-color 0.3s ease;
+  }
+  .node:hover {
+    border-color: color-mix(in srgb, var(--c) 60%, var(--color-bronze-dark));
+  }
+  .tier--apotheosis .node {
+    border-color: color-mix(in srgb, var(--c) 70%, var(--color-bronze-dark));
+    background:
+      radial-gradient(ellipse 60% 80% at 100% 0%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%),
+      linear-gradient(180deg, var(--color-charcoal), var(--color-obsidian-light));
+    padding: 1.75rem 2rem 2rem;
+  }
+  .node-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    color: var(--color-parchment);
+  }
+  .tier--apotheosis .node-name {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    color: var(--color-gold-bright);
+  }
+  .node-use {
+    margin-top: 0.45rem;
+    font-family: var(--font-display);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--c);
+  }
+  .node-text {
+    margin-top: 0.8rem;
+    line-height: 1.6;
+    color: var(--color-parchment-dim);
+  }
+  .tier--apotheosis .node-text {
+    max-width: 52rem;
+    font-size: 1.08rem;
+  }
+  .node-options {
+    margin-top: 0.75rem;
+    display: grid;
+    gap: 0.5rem;
+    line-height: 1.6;
+    color: var(--color-parchment-dim);
+  }
+  .node-options li {
+    padding-left: 0.9rem;
+    border-left: 1px solid var(--color-bronze-dark);
+  }
+  .node-options strong,
+  .node-text :global(strong) {
+    font-weight: 600;
+    color: var(--color-parchment);
+  }
+  .node-extra {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-bronze-dark) 60%, transparent);
+    line-height: 1.55;
+    color: var(--color-parchment-dim);
+  }
+  .node-extra > span:first-child {
+    margin-right: 0.45rem;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+</style>

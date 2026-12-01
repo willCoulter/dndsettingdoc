@@ -1,0 +1,161 @@
+---
+import { paths } from "../data/powers";
+
+// Twelve shards on a ring, Authority at the top. Authority is lit; the other
+// eleven sit dark in their own colours until hovered.
+const C = 250;
+const R = 168;
+const shards = paths.map((p, i) => {
+  const angle = i * 30;
+  const rad = ((angle - 90) * Math.PI) / 180;
+  const lx = C + Math.cos(rad) * (R + 62);
+  const ly = C + Math.sin(rad) * (R + 62);
+  return { ...p, angle, lx, ly, lit: i === 0 };
+});
+---
+
+<section id="top" class="powers-hero relative isolate overflow-hidden bg-marble bg-grain">
+  <div class="mx-auto grid min-h-[100svh] max-w-[90rem] items-center gap-12 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-12 lg:pb-20">
+    <div>
+      <p class="chapter-mark">
+        <span class="rule" aria-hidden="true"></span>
+        <span>The Shards of Eternus</span>
+      </p>
+      <h1 class="powers-title mt-5 font-display uppercase">
+        <span class="text-shimmer">Paths of Power</span>
+      </h1>
+      <p class="mt-8 max-w-xl text-xl leading-relaxed text-[var(--color-parchment)] sm:text-[1.4rem]">
+        For an age, Elderan answered to Authority alone. Now the other eleven
+        shards are waking, and they are choosing mortals.
+      </p>
+      <div class="mt-10">
+        <a href="#paths" class="btn btn-primary">
+          See the twelve paths <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="wheel-wrap" aria-label="The twelve shards">
+      <svg class="wheel" viewBox="0 0 500 500" role="presentation">
+        <circle cx={C} cy={C} r={R + 30} class="wheel-ring" />
+        <circle cx={C} cy={C} r={R - 70} class="wheel-ring wheel-ring--inner" />
+        {shards.map((s) => (
+          <line
+            x1={C}
+            y1={C - (R - 70)}
+            x2={C}
+            y2={C - (R - 30)}
+            class="wheel-spoke"
+            transform={`rotate(${s.angle} ${C} ${C})`}
+          />
+        ))}
+        <circle cx={C} cy={C} r="7" class="wheel-core" />
+        <circle cx={C} cy={C} r="22" class="wheel-ring wheel-ring--core" />
+
+        {shards.map((s) => (
+          <a
+            href={`#path-${s.id}`}
+            class:list={["shard", { "is-lit": s.lit }]}
+            style={`--c:${s.color}`}
+            aria-label={`${s.name}, ${s.epithet}`}
+          >
+            <title>{s.name}</title>
+            <g transform={`rotate(${s.angle} ${C} ${C})`}>
+              <path
+                class="shard-body"
+                d={`M ${C} ${C - R - 26} L ${C + 11} ${C - R + 6} L ${C} ${C - R + 34} L ${C - 11} ${C - R + 6} Z`}
+              />
+            </g>
+            <text x={s.lx} y={s.ly} class="shard-label" text-anchor="middle" dominant-baseline="middle">
+              {s.name}
+            </text>
+          </a>
+        ))}
+      </svg>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .powers-title {
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: 0.04em;
+    font-size: clamp(3.5rem, 8.5vw, 8.5rem);
+    margin-left: -0.04em;
+    text-wrap: balance;
+    filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.55));
+  }
+
+  .wheel-wrap {
+    width: 100%;
+    max-width: 38rem;
+    justify-self: center;
+  }
+  .wheel {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .wheel-ring {
+    fill: none;
+    stroke: color-mix(in srgb, var(--color-gold-dim) 55%, transparent);
+    stroke-width: 1;
+  }
+  .wheel-ring--inner {
+    stroke-dasharray: 2 6;
+  }
+  .wheel-ring--core {
+    stroke: var(--color-gold);
+  }
+  .wheel-spoke {
+    stroke: color-mix(in srgb, var(--color-bronze-dark) 90%, transparent);
+    stroke-width: 1;
+  }
+  .wheel-core {
+    fill: var(--color-gold-bright);
+  }
+
+  .shard-body {
+    fill: color-mix(in srgb, var(--c) 14%, var(--color-obsidian));
+    stroke: color-mix(in srgb, var(--c) 70%, transparent);
+    stroke-width: 1.2;
+    transition: fill 0.35s ease, stroke 0.35s ease;
+  }
+  .shard-label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    fill: var(--color-parchment-dim);
+    transition: fill 0.3s ease;
+  }
+  .shard.is-lit .shard-body {
+    fill: var(--color-gold);
+    stroke: var(--color-gold-bright);
+  }
+  .shard.is-lit .shard-label {
+    fill: var(--color-gold-bright);
+  }
+  .shard:hover .shard-body,
+  .shard:focus-visible .shard-body {
+    fill: var(--c);
+    stroke: var(--c);
+  }
+  .shard:hover .shard-label,
+  .shard:focus-visible .shard-label {
+    fill: var(--color-parchment);
+  }
+  .shard:focus-visible {
+    outline: none;
+  }
+
+  @media (max-width: 480px) {
+    .shard-label {
+      font-size: 13px;
+      letter-spacing: 0.1em;
+    }
+  }
+</style>

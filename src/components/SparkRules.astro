@@ -1,0 +1,345 @@
+---
+import ChapterHead from "./ChapterHead.astro";
+import { paths } from "../data/powers";
+
+const colour = Object.fromEntries(paths.map((p) => [p.name, p.color]));
+
+// One full path laid out across the twelve Sparks: where each tier unlocks.
+const ladder = [
+  { tier: "Gift", n: 1 },
+  { tier: "Gift", n: 2 },
+  { tier: "Major", n: 3, gate: "2" },
+  { tier: "Major", n: 4 },
+  { tier: "Deep", n: 5, gate: "4" },
+  { tier: "Gift", n: 6 },
+  { tier: "Apotheosis", n: 7, gate: "6" },
+];
+
+const builds = [
+  {
+    name: "The Senator's Shadow",
+    note: "Writes the official account, then makes it binding.",
+    mix: [["Guile", 7], ["Authority", 3], ["Mystery", 2]] as [string, number][],
+    capstone: "Guile",
+  },
+  {
+    name: "The Last of the Line",
+    note: "Nobody behind them falls first.",
+    mix: [["Loyalty", 7], ["Vigil", 3], ["Compassion", 2]] as [string, number][],
+    capstone: "Loyalty",
+  },
+  {
+    name: "The Reformer",
+    note: "No capstone. Three paths deep enough to matter, and very hard to argue with.",
+    mix: [["Justice", 4], ["Reason", 4], ["Ambition", 4]] as [string, number][],
+  },
+];
+
+const uses = [
+  ["Passive", "Always on."],
+  ["At will", "No limit."],
+  ["PB/LR", "Times equal to your proficiency bonus, regained on a long rest."],
+  ["1/SR", "Once, regained on a short or long rest."],
+  ["1/LR", "Once, regained on a long rest."],
+];
+---
+
+<section id="sparks" class="relative bg-marble bg-grain px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+  <div class="relative mx-auto max-w-[90rem]">
+    <ChapterHead numeral="II" label="How Sparks work" title="Twelve Sparks, Twelve Paths">
+      You will never fill them all, and you are not supposed to. Sparks sit
+      beside your class and never replace it.
+    </ChapterHead>
+
+    <div class="mt-12 grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+      <div class="space-y-10">
+        <div>
+          <h3 class="rule-title">Earning Sparks</h3>
+          <p class="rule-text">
+            Your first Spark comes at Session Zero, chosen from your backstory.
+            After that you gain roughly one each time you level up, and now and
+            then one for a story moment that changes who your character is.
+            Expect about twelve over the campaign.
+          </p>
+        </div>
+        <div>
+          <h3 class="rule-title">Spending Sparks</h3>
+          <p class="rule-text">
+            Each Spark buys one power in any path. Deeper tiers ask how many
+            Sparks you've already spent in <em>that</em> path. A full path is
+            seven powers, so it costs seven Sparks, and its Apotheosis also
+            needs you to be 9th level. That leaves five for anywhere else: every
+            character can reach one Apotheosis, never two.
+          </p>
+        </div>
+      </div>
+
+      <figure class="ledger-card" aria-labelledby="ledger-cap">
+        <p id="ledger-cap" class="ledger-cap">One path, start to Apotheosis</p>
+        <ol class="ladder">
+          {ladder.map((s) => (
+            <li class:list={["rung", `rung--${s.tier.toLowerCase()}`]}>
+              {s.gate && <span class="rung-gate">{s.gate} spent</span>}
+              <span class="rung-pip" aria-hidden="true"></span>
+              <span class="rung-num">{s.n}</span>
+              <span class="rung-tier">{s.tier}</span>
+            </li>
+          ))}
+          {[8, 9, 10, 11, 12].map((n) => (
+            <li class="rung rung--free">
+              <span class="rung-pip" aria-hidden="true"></span>
+              <span class="rung-num">{n}</span>
+              <span class="rung-tier">Any path</span>
+            </li>
+          ))}
+        </ol>
+        <p class="ledger-foot">
+          Gifts are open to anyone. Majors unlock at 2 Sparks in the path, the
+          deep power at 4, Apotheosis at 6.
+        </p>
+      </figure>
+    </div>
+
+    <div class="mt-20">
+      <h3 class="rule-title">Example builds</h3>
+      <ul class="mt-6 grid gap-6 md:grid-cols-3">
+        {builds.map((b) => (
+          <li class="build">
+            <p class="build-name">{b.name}</p>
+            <div class="build-bar" role="img" aria-label={b.mix.map(([n, c]) => `${n} ${c}`).join(", ")}>
+              {b.mix.flatMap(([n, c]) =>
+                Array.from({ length: c }, (_, i) => (
+                  <span
+                    class:list={["build-pip", { "is-cap": b.capstone === n && i === c - 1 }]}
+                    style={`--c:${colour[n]}`}
+                  />
+                )),
+              )}
+            </div>
+            <p class="build-mix">
+              {b.mix.map(([n, c]) => (
+                <span style={`--c:${colour[n]}`}>
+                  {n} {c}
+                  {b.capstone === n ? " · Apotheosis" : ""}
+                </span>
+              ))}
+            </p>
+            <p class="build-note">{b.note}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-20 grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h3 class="rule-title">Your Spark ability</h3>
+        <p class="rule-text">
+          When you take your first Spark, choose Charisma, Wisdom or
+          Intelligence. It never changes.
+        </p>
+        <dl class="formula mt-6">
+          <div><dt>Spark modifier</dt><dd>That ability's modifier, minimum +1</dd></div>
+          <div><dt>Spark save DC</dt><dd>8 + proficiency bonus + Spark modifier</dd></div>
+          <div><dt>Spark attack bonus</dt><dd>Proficiency bonus + Spark modifier</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3 class="rule-title">How often</h3>
+        <dl class="formula mt-6">
+          {uses.map(([k, v]) => (
+            <div><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+        <ul class="rule-list mt-8">
+          <li><strong>No concentration.</strong> Spark powers stack with spells, but any power with a duration ends if you're incapacitated.</li>
+          <li><strong>9th level.</strong> Where a power shows a 9th-level line, that version replaces the base one.</li>
+          <li><strong>Sparks are permanent.</strong> Only a major story event lets you move one, and it should feel like losing something.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rule-title {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+  .rule-text {
+    margin-top: 0.9rem;
+    max-width: 36rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--color-parchment-dim);
+  }
+
+  .ledger-card {
+    border: 1px solid var(--color-bronze-dark);
+    background: linear-gradient(180deg, var(--color-charcoal), var(--color-obsidian-light));
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .ledger-cap {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--color-parchment-dim);
+  }
+  .ladder {
+    margin-top: 2.75rem;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+  .rung {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .rung-pip {
+    width: 100%;
+    height: 2.75rem;
+    border: 1px solid var(--color-gold-dim);
+    background: color-mix(in srgb, var(--color-gold) 18%, transparent);
+  }
+  .rung--major .rung-pip {
+    background: color-mix(in srgb, var(--color-gold) 40%, transparent);
+  }
+  .rung--deep .rung-pip {
+    background: color-mix(in srgb, var(--color-gold) 65%, transparent);
+  }
+  .rung--apotheosis .rung-pip {
+    background: var(--color-gold-bright);
+    border-color: var(--color-gold-bright);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 25%, transparent);
+  }
+  .rung--free .rung-pip {
+    background: transparent;
+    border-style: dashed;
+    border-color: var(--color-stone-light);
+  }
+  .rung-num {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--color-parchment);
+  }
+  .rung-tier {
+    font-family: var(--font-display);
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.3;
+    color: var(--color-parchment-dim);
+  }
+  .rung-gate {
+    position: absolute;
+    bottom: calc(100% + 0.45rem);
+    left: 0;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    border-left: 1px solid var(--color-gold);
+    padding-left: 0.35rem;
+  }
+  .ledger-foot {
+    margin-top: 1.75rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-parchment-dim);
+  }
+  @media (max-width: 639px) {
+    .ladder {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      row-gap: 2.75rem;
+    }
+  }
+
+  .build {
+    border-top: 1px solid var(--color-gold-dim);
+    padding-top: 1.25rem;
+  }
+  .build-name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    color: var(--color-parchment);
+  }
+  .build-bar {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .build-pip {
+    height: 0.9rem;
+    background: var(--c);
+    opacity: 0.85;
+  }
+  .build-pip.is-cap {
+    opacity: 1;
+    box-shadow: inset 0 0 0 2px var(--color-parchment);
+  }
+  .build-mix {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .build-mix span {
+    color: var(--c);
+  }
+  .build-note {
+    margin-top: 0.75rem;
+    line-height: 1.6;
+    color: var(--color-parchment-dim);
+  }
+
+  .formula > div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-bronze-dark) 60%, transparent);
+  }
+  .formula dt {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-parchment);
+  }
+  .formula dd {
+    color: var(--color-parchment-dim);
+  }
+  @media (max-width: 479px) {
+    .formula > div {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+  .rule-list {
+    display: grid;
+    gap: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-parchment-dim);
+  }
+  .rule-list strong {
+    color: var(--color-parchment);
+    font-weight: 600;
+  }
+</style>

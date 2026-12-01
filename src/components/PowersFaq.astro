@@ -1,0 +1,63 @@
+---
+import ChapterHead from "./ChapterHead.astro";
+
+const faqs = [
+  {
+    q: "Does anyone else know about this?",
+    a: "No. As far as Elderan knows, divine power means Authority, granted by gods, crowns and oaths. What's happening to you has no name, no precedent and no law. Whether you tell anyone is up to you.",
+  },
+  {
+    q: "Can people tell I'm Sparked?",
+    a: "Not by looking. Someone who sees you use a power will assume it's a spell, a blessing or a trick, because nothing else would occur to them.",
+  },
+  {
+    q: "Does this replace my class?",
+    a: "No. Sparks sit beside your class and never replace it. A wizard with Vigil is still a wizard; they just don't get surprised any more.",
+  },
+  {
+    q: "Can I change my mind?",
+    a: "Rarely, and never for free. Sparks are permanent unless a major story event lets you move one, and that should feel like losing something.",
+  },
+];
+---
+
+<section id="questions" class="relative bg-[var(--color-obsidian-light)] bg-grain px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+  <div class="relative mx-auto max-w-[90rem]">
+    <ChapterHead numeral="IV" label="Before you spend one" title="Questions at the Table" />
+    <dl class="mt-4">
+      {faqs.map((f) => (
+        <div class="faq-row">
+          <dt class="faq-q">{f.q}</dt>
+          <dd class="faq-a">{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .faq-row {
+    display: grid;
+    gap: 0.75rem 3rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-bronze-dark) 70%, transparent);
+  }
+  @media (min-width: 900px) {
+    .faq-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  .faq-q {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    color: var(--color-parchment);
+  }
+  .faq-a {
+    max-width: 36rem;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: var(--color-parchment-dim);
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+import ChapterHead from "./ChapterHead.astro";
+
+const entries = [
+  {
+    title: "Eternus, unbroken",
+    body: "Before the First Age there was Eternus. Not a god, exactly, but the stuff gods are made of: will and mercy, hunger and rot, the urge to build and the urge to hide, all one light. No record mentions it. No faith remembers it.",
+  },
+  {
+    title: "Twelve shards",
+    body: "At some point Eternus broke into twelve shards and sank into the world. Eleven fell silent. One kept answering.",
+  },
+  {
+    title: "The age of Authority",
+    body: "Authority is the shard of law, oath and rightful rule, the power behind every vow that binds and every crown that holds. As far as Elderan has ever known, it is simply what divine power <em>is</em>. Kings swear by it, Saria built a faith on it, and the Covenant of White Shores was written in its language. Every miracle anyone has recorded, every oath that bit, was Authority, and it came with someone else's permission.",
+  },
+  {
+    title: "The first to wake",
+    body: "Something has changed, and only you have felt it. A shard other than Authority has caught in your character: no god asked for, no oath sworn, no one's permission. As far as anyone can tell, you're the only ones it has happened to. You don't have a word for it yet, and nobody you could ask would believe you.",
+  },
+];
+---
+
+<section id="eternus" class="relative bg-[var(--color-obsidian-light)] bg-grain px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+  <div class="relative mx-auto max-w-[90rem]">
+    <ChapterHead numeral="I" label="What no one in Elderan knows" title="The Shards of Eternus">
+      Nobody in Elderan knows what follows. Your character is about to find
+      out first.
+    </ChapterHead>
+
+    <div class="mt-12 grid gap-x-16 lg:grid-cols-2">
+      {entries.map((e, i) => (
+        <article class="lore-entry">
+          <p class="lore-num">{["i", "ii", "iii", "iv"][i]}</p>
+          <h3 class="lore-title">{e.title}</h3>
+          <p class="lore-body" set:html={e.body} />
+        </article>
+      ))}
+    </div>
+
+    <p class="lore-close">
+      A shard has caught in you, and it will keep catching. Each time it does,
+      you gain a <span class="text-gold-gradient">Spark</span>, and you decide
+      where it burns.
+    </p>
+  </div>
+</section>
+
+<style>
+  .lore-entry {
+    padding: 2rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-bronze-dark) 60%, transparent);
+  }
+  .lore-num {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-gold-dim);
+  }
+  .lore-title {
+    margin-top: 0.4rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    letter-spacing: 0.04em;
+    color: var(--color-parchment);
+  }
+  .lore-body {
+    margin-top: 0.9rem;
+    max-width: 38rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--color-parchment-dim);
+  }
+  .lore-close {
+    margin-top: 4rem;
+    max-width: 56rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.75rem);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    color: var(--color-parchment);
+    text-wrap: balance;
+  }
+</style>
