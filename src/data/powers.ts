@@ -49,7 +49,7 @@ export const tiers: { key: TierKey; label: string; gate: string }[] = [
   { key: "gifts", label: "Gifts", gate: "Open to anyone" },
   { key: "majors", label: "Major powers", gate: "2 Sparks in this path" },
   { key: "deep", label: "Deep power", gate: "4 Sparks in this path" },
-  { key: "apotheosis", label: "Apotheosis", gate: "6 Sparks in this path · 9th level" },
+  { key: "apotheosis", label: "Apotheosis", gate: "6 Sparks in this path · 7th level" },
 ];
 
 export const paths: Path[] = [

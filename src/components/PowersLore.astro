@@ -3,30 +3,34 @@ import ChapterHead from "./ChapterHead.astro";
 
 const entries = [
   {
-    title: "Eternus, unbroken",
-    body: "Before the First Age there was Eternus. Not a god, exactly, but the stuff gods are made of: will and mercy, hunger and rot, the urge to build and the urge to hide, all one light. No record mentions it. No faith remembers it.",
+    title: "The god that was",
+    body: "In the beginning there was one god: Eternus, the creator of all things. He was killed by unknown hands, and his power shattered into twelve godlike shards, taken up by the co-conspirators who killed him. The twelve new gods scattered across the universe, each laying claim to planets and peoples. For as long as life has existed on Elderan, it has been under the power of the shard of Authority.",
   },
   {
     title: "Twelve shards",
-    body: "At some point Eternus broke into twelve shards and sank into the world. Eleven fell silent. One kept answering.",
+    body: "Each shard carries one piece of what Eternus had been: law, mercy, hunger, rot, the urge to build, the urge to hide. Whoever holds a shard holds that piece of creation, and becomes what it is.",
   },
   {
     title: "The age of Authority",
-    body: "Authority is the shard of law, oath and rightful rule, the power behind every vow that binds and every crown that holds. As far as Elderan has ever known, it is simply what divine power <em>is</em>. Kings swear by it, Saria built a faith on it, and the Covenant of White Shores was written in its language. Every miracle anyone has recorded, every oath that bit, was Authority, and it came with someone else's permission.",
+    body: "Authority is the shard of law, oaths and rightful rule, and it is the only divine power Elderan has ever known. When a Sarian priest closes a wound with a prayer, that is Authority. When an oath bites the man who tries to break it, that is Authority too. The Theocracy built a state on it, and the Covenant of White Shores is written in its terms. It has one rule that has never been broken: someone has to grant it, and in Elderan the grant runs upward. A king's power is the sum of every oath sworn to him, and a priest is only as strong as the faithful who kneel before him. Take away the many and a crown is just a hat.",
   },
   {
     title: "The first to wake",
-    body: "Something has changed, and only you have felt it. A shard other than Authority has caught in your character: no god asked for, no oath sworn, no one's permission. As far as anyone can tell, you're the only ones it has happened to. You don't have a word for it yet, and nobody you could ask would believe you.",
+    body: "Your character is the exception. A shard has started giving its power to you directly, with no god or priest in between and nothing sworn in return. You can feel it, you can use it, and it grows as you do. So far, nobody else seems to have it.",
   },
+];
+
+// A twelve-star constellation for the star chart behind the closing line.
+const chartStars: [number, number, number][] = [
+  [118, 352, 2.2], [176, 300, 1.6], [232, 402, 2.6], [300, 300, 3.4],
+  [390, 236, 2], [432, 148, 2.8], [486, 198, 1.5], [520, 296, 2.2],
+  [470, 372, 1.6], [404, 430, 2.4], [352, 498, 1.4], [268, 520, 2],
 ];
 ---
 
 <section id="eternus" class="relative bg-[var(--color-obsidian-light)] bg-grain px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
   <div class="relative mx-auto max-w-[90rem]">
-    <ChapterHead numeral="I" label="What no one in Elderan knows" title="The Shards of Eternus">
-      Nobody in Elderan knows what follows. Your character is about to find
-      out first.
-    </ChapterHead>
+    <ChapterHead numeral="I" label="What no one in Elderan knows" title="The Shards of Eternus" />
 
     <div class="mt-12 grid gap-x-16 lg:grid-cols-2">
       {entries.map((e, i) => (
@@ -38,11 +42,33 @@ const entries = [
       ))}
     </div>
 
-    <p class="lore-close">
-      A shard has caught in you, and it will keep catching. Each time it does,
-      you gain a <span class="text-gold-gradient">Spark</span>, and you decide
-      where it burns.
-    </p>
+    <div class="lore-close-wrap">
+      <svg class="star-chart" viewBox="0 0 600 600" aria-hidden="true">
+        <g class="chart-grid">
+          {[90, 160, 230, 290].map((r) => <circle cx="300" cy="300" r={r} />)}
+          {Array.from({ length: 12 }, (_, i) => (
+            <line x1="300" y1="10" x2="300" y2="300" transform={`rotate(${i * 30} 300 300)`} />
+          ))}
+          <ellipse cx="300" cy="300" rx="290" ry="120" transform="rotate(-23 300 300)" class="chart-ecliptic" />
+        </g>
+        {Array.from({ length: 72 }, (_, i) => (
+          <line x1="300" y1="10" x2="300" y2={i % 6 === 0 ? 24 : 17} transform={`rotate(${i * 5} 300 300)`} class="chart-tick" />
+        ))}
+        <polyline class="chart-line" points={chartStars.map(([x, y]) => `${x},${y}`).join(" ")} />
+        <polyline class="chart-line" points="232,402 300,300 390,236" />
+        {chartStars.map(([x, y, r]) => (
+          <g>
+            <circle cx={x} cy={y} r={r * 3} class="chart-halo" />
+            <circle cx={x} cy={y} r={r} class="chart-star" />
+          </g>
+        ))}
+      </svg>
+      <p class="lore-close">
+        A shard has caught in you, and it will keep catching. Each time it does,
+        you gain a <span class="text-gold-gradient">Spark</span>, and you decide
+        where it burns.
+      </p>
+    </div>
   </div>
 </section>
 
@@ -72,8 +98,57 @@ const entries = [
     line-height: 1.7;
     color: var(--color-parchment-dim);
   }
-  .lore-close {
+  .lore-close-wrap {
+    position: relative;
     margin-top: 4rem;
+    isolation: isolate;
+  }
+  .star-chart {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    right: 0;
+    width: min(36rem, 70vw);
+    height: auto;
+    translate: 0 -50%;
+    opacity: 0.55;
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 70%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 70%);
+    pointer-events: none;
+  }
+  .chart-grid circle,
+  .chart-grid line,
+  .chart-grid ellipse,
+  .chart-tick {
+    fill: none;
+    stroke: color-mix(in srgb, var(--color-gold-dim) 55%, transparent);
+    stroke-width: 0.8;
+  }
+  .chart-grid line {
+    stroke-dasharray: 2 6;
+  }
+  .chart-ecliptic {
+    stroke-dasharray: 6 4;
+  }
+  .chart-line {
+    fill: none;
+    stroke: color-mix(in srgb, var(--color-gold) 70%, transparent);
+    stroke-width: 1;
+  }
+  .chart-star {
+    fill: var(--color-gold-bright);
+  }
+  .chart-halo {
+    fill: color-mix(in srgb, var(--color-gold-bright) 14%, transparent);
+  }
+  @media (max-width: 1023px) {
+    .star-chart {
+      right: -1rem;
+      width: 85vw;
+      opacity: 0.3;
+    }
+  }
+  .lore-close {
     max-width: 56rem;
     font-family: var(--font-display);
     font-size: clamp(1.6rem, 3vw, 2.75rem);

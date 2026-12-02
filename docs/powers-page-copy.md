@@ -37,36 +37,39 @@ eleven shards are waking, and they are choosing mortals.
 
 ## I. The Shards of Eternus (lore)
 
-**Section intro:** Nobody in Elderan knows what follows. Your character is
-about to find out first.
+### The god that was
 
-### Eternus, unbroken
-
-Before the First Age there was Eternus. Not a god, exactly, but the stuff
-gods are made of: will and mercy, hunger and rot, the urge to build and the
-urge to hide, all one light. No record mentions it. No faith remembers it.
+In the beginning there was one god: Eternus, the creator of all things. He
+was killed by unknown hands, and his power shattered into twelve godlike
+shards, taken up by the co-conspirators who killed him. The twelve new
+gods scattered across the universe, each laying claim to planets and
+peoples. For as long as life has existed on Elderan, it has been under the
+power of the shard of Authority.
 
 ### Twelve shards
 
-At some point Eternus broke into twelve shards and sank into the world.
-Eleven fell silent. One kept answering.
+Each shard carries one piece of what Eternus had been: law, mercy, hunger,
+rot, the urge to build, the urge to hide. Whoever holds a shard holds that
+piece of creation, and becomes what it is.
 
 ### The age of Authority
 
-Authority is the shard of law, oath and rightful rule, the power behind
-every vow that binds and every crown that holds. As far as Elderan has ever
-known, it is simply what divine power *is*. Kings swear by it, Saria built a
-faith on it, and the Covenant of White Shores was written in its language.
-Every miracle anyone has recorded, every oath that bit, was Authority, and
-it came with someone else's permission.
+Authority is the shard of law, oaths and rightful rule, and it is the only
+divine power Elderan has ever known. When a Sarian priest closes a wound
+with a prayer, that is Authority. When an oath bites the man who tries to
+break it, that is Authority too. The Theocracy built a state on it, and
+the Covenant of White Shores is written in its terms. It has one rule that
+has never been broken: someone has to grant it, and in Elderan the grant
+runs upward. A king's power is the sum of every oath sworn to him, and a
+priest is only as strong as the faithful who kneel before him. Take away
+the many and a crown is just a hat.
 
 ### The first to wake
 
-Something has changed, and only you have felt it. A shard other than
-Authority has caught in your character: no god asked for, no oath sworn, no
-one's permission. As far as anyone can tell, you're the only ones it has
-happened to. You don't have a word for it yet, and nobody you could ask
-would believe you.
+Your character is the exception. A shard has started giving its power to
+you directly, with no god or priest in between and nothing sworn in
+return. You can feel it, you can use it, and it grows as you do. So far,
+nobody else seems to have it.
 
 ### You
 
@@ -105,9 +108,7 @@ tiers ask how many Sparks you've already spent in *that* path:
 | **Apotheosis** | The capstone | 6 Sparks |
 
 A full path is seven powers, so it costs **seven Sparks**, and the
-Apotheosis also needs you to be 9th level. That leaves
-**five** to spend anywhere else. Every character can reach one
-Apotheosis, never two, and still has plenty of room to dip.
+Apotheosis also needs you to be 7th level.
 
 
 ### Ways to build
@@ -119,15 +120,6 @@ Apotheosis, never two, and still has plenty of room to dip.
 - **Collect gifts.** Minor gifts cost a single Spark and need nothing
   first. A character can pick up gifts from six or seven paths purely for
   roleplay and flavour.
-
-### Example builds
-
-- **The Senator's Shadow** — Guile 7 (Apotheosis), Authority 3, Mystery 2.
-  Writes the official account, then makes it binding.
-- **The Last of the Line** — Loyalty 7 (Apotheosis), Vigil 3, Compassion 2.
-  Nobody behind them falls first.
-- **The Reformer** — Justice 4, Reason 4, Ambition 4. No capstone, three
-  paths deep enough to matter, and very hard to argue with.
 
 ### Rules
 
@@ -160,8 +152,8 @@ the base one at 9th character level.
 **Sparks are permanent.** You don't refund them on a whim. A major story
 event can let you move one Spark, and it should feel like losing something.
 
-**Apotheosis waits for 9th level.** Even with six Sparks in the path, you
-can't take a capstone until your character is at least 9th level.
+**Apotheosis waits for 7th level.** Even with six Sparks in the path, you
+can't take a capstone until your character is at least 7th level.
 
 ### Power budget (GM reference)
 
@@ -191,7 +183,7 @@ Every path is built to the same budget, so no path is the obvious pick.
 
 Each path lists its role, then its seven powers in unlock order. **Gifts**
 are open to anyone. **Majors** need 2 Sparks in the path, the **Deep**
-power needs 4, and **Apotheosis** needs 6 and 9th level.
+power needs 4, and **Apotheosis** needs 6 and 7th level.
 
 ### Authority — The Shard That Stayed
 The shard of law, oath and rightful rule, and for an age the only one that

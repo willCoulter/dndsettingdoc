@@ -12,9 +12,72 @@ const shards = paths.map((p, i) => {
   const ly = C + Math.sin(rad) * (R + 62);
   return { ...p, angle, lx, ly, lit: i === 0 };
 });
+
+// Faceted crystal, drawn pointing up at the top of the ring and rotated into place.
+const T = {
+  tip: `${C} ${C - R - 30}`,
+  ls: `${C - 12} ${C - R + 2}`,
+  rs: `${C + 12} ${C - R + 2}`,
+  mid: `${C + 1.5} ${C - R + 4}`,
+  base: `${C} ${C - R + 36}`,
+};
+
+// Deterministic starfield so the build is stable between deploys.
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const stars = Array.from({ length: 260 }, () => {
+  const r = rand();
+  return {
+    x: rand() * 1600,
+    y: rand() * 1000,
+    r: r > 0.97 ? 2.1 : r > 0.85 ? 1.5 : 0.9,
+    o: 0.25 + rand() * 0.65,
+    warm: rand() > 0.8,
+  };
+});
+const bright = stars.filter((s) => s.r > 2);
+
+// Almond eye at the hub of the wheel.
+// Cubic lids give a sharper, more stylised almond than a lens.
+const W = 34;
+const eye = `M ${C - W} ${C} C ${C - 16} ${C - 24} ${C + 16} ${C - 24} ${C + W} ${C} C ${C + 16} ${C + 20} ${C - 16} ${C + 20} ${C - W} ${C} Z`;
+// Heavier upper lid that sweeps past the corners into tails.
+const upperLid = `M ${C - W - 12} ${C + 3} Q ${C - W} ${C - 2} ${C - W + 2} ${C - 1} C ${C - 16} ${C - 26} ${C + 16} ${C - 26} ${C + W + 2} ${C - 1} Q ${C + W} ${C - 2} ${C + W + 12} ${C + 3}`;
+const lowerLid = `M ${C - W} ${C} C ${C - 16} ${C + 20} ${C + 16} ${C + 20} ${C + W} ${C}`;
+// Rays fanning above the brow and a short drop below, kept inside the inner ring.
+const rays = [-60, -42, -24, -8, 8, 24, 42, 60].map((a) => {
+  const rad = ((a - 90) * Math.PI) / 180;
+  const r1 = 27;
+  const r2 = a % 24 === 0 || Math.abs(a) === 8 ? 44 : 38;
+  return { x1: C + Math.cos(rad) * r1, y1: C + Math.sin(rad) * r1, x2: C + Math.cos(rad) * r2, y2: C + Math.sin(rad) * r2 };
+});
+const striations = Array.from({ length: 20 }, (_, i) => {
+  const rad = (i * 18 * Math.PI) / 180;
+  return { x1: C + Math.cos(rad) * 4.5, y1: C + Math.sin(rad) * 4.5, x2: C + Math.cos(rad) * 11.5, y2: C + Math.sin(rad) * 11.5 };
+});
 ---
 
-<section id="top" class="powers-hero relative isolate overflow-hidden bg-marble bg-grain">
+<section id="top" class="powers-hero relative isolate overflow-hidden bg-grain">
+  <div class="cosmos" aria-hidden="true">
+    <div class="nebula"></div>
+    <svg class="starfield" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <g class="orbits" fill="none">
+        <ellipse cx="1180" cy="500" rx="640" ry="250" transform="rotate(-14 1180 500)" />
+        <ellipse cx="1180" cy="500" rx="900" ry="380" transform="rotate(-14 1180 500)" />
+        <ellipse cx="1180" cy="500" rx="1180" ry="520" transform="rotate(-14 1180 500)" />
+      </g>
+      {stars.map((st) => (
+        <circle cx={st.x.toFixed(1)} cy={st.y.toFixed(1)} r={st.r} opacity={st.o.toFixed(2)} class:list={["star", { "star--warm": st.warm }]} />
+      ))}
+      {bright.map((st) => (
+        <g class="glint" transform={`translate(${st.x.toFixed(1)} ${st.y.toFixed(1)})`}>
+          <path d="M -7 0 L 7 0 M 0 -7 L 0 7" />
+          <circle r="3.5" />
+        </g>
+      ))}
+    </svg>
+    <div class="cosmos-shade"></div>
+  </div>
   <div class="mx-auto grid min-h-[100svh] max-w-[90rem] items-center gap-12 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-12 lg:pb-20">
     <div>
       <p class="chapter-mark">
@@ -49,8 +112,47 @@ const shards = paths.map((p, i) => {
             transform={`rotate(${s.angle} ${C} ${C})`}
           />
         ))}
-        <circle cx={C} cy={C} r="7" class="wheel-core" />
-        <circle cx={C} cy={C} r="22" class="wheel-ring wheel-ring--core" />
+        <defs>
+          <clipPath id="eye-clip"><path d={eye} /></clipPath>
+          <radialGradient id="eye-iris-fill">
+            <stop offset="0" stop-color="#fff6d8" />
+            <stop offset="0.4" stop-color="var(--color-gold-bright)" />
+            <stop offset="0.8" stop-color="var(--color-gold)" />
+            <stop offset="1" stop-color="var(--color-bronze)" />
+          </radialGradient>
+          <radialGradient id="eye-socket">
+            <stop offset="0.3" stop-color="#4a3c2a" />
+            <stop offset="1" stop-color="#16110c" />
+          </radialGradient>
+          <radialGradient id="eye-aura">
+            <stop offset="0" stop-color="var(--color-gold-bright)" stop-opacity="0.45" />
+            <stop offset="0.5" stop-color="var(--color-gold)" stop-opacity="0.12" />
+            <stop offset="1" stop-color="var(--color-gold)" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx={C} cy={C} r="62" fill="url(#eye-aura)" class="eye-aura" />
+        <g class="eye">
+          {rays.map((r) => (
+            <line x1={r.x1.toFixed(2)} y1={r.y1.toFixed(2)} x2={r.x2.toFixed(2)} y2={r.y2.toFixed(2)} class="eye-ray" />
+          ))}
+          <path d={`M ${C} ${C + 20} L ${C} ${C + 34}`} class="eye-ray" />
+          <path d={`M ${C} ${C + 34} L ${C + 3} ${C + 38} L ${C} ${C + 42} L ${C - 3} ${C + 38} Z`} class="eye-gem" />
+          <path d={eye} fill="url(#eye-socket)" />
+          <g clip-path="url(#eye-clip)">
+            <g class="eye-iris" data-eye-iris>
+              <circle cx={C} cy={C} r="12" fill="url(#eye-iris-fill)" />
+              {striations.map((l) => (
+                <line x1={l.x1.toFixed(2)} y1={l.y1.toFixed(2)} x2={l.x2.toFixed(2)} y2={l.y2.toFixed(2)} class="eye-striation" />
+              ))}
+              <circle cx={C} cy={C} r="12" class="eye-limbal" />
+              <circle cx={C} cy={C} r="4.6" class="eye-pupil" />
+              <circle cx={C + 4} cy={C - 4.5} r="1.6" class="eye-glint" />
+            </g>
+            <path d={`M ${C - W} ${C} C ${C - 16} ${C - 24} ${C + 16} ${C - 24} ${C + W} ${C} L ${C + W} ${C - 30} L ${C - W} ${C - 30} Z`} class="eye-shadow" transform={`translate(0 3)`} />
+          </g>
+          <path d={lowerLid} class="eye-lid eye-lid--lower" />
+          <path d={upperLid} class="eye-lid eye-lid--upper" />
+        </g>
 
         {shards.map((s) => (
           <a
@@ -61,9 +163,17 @@ const shards = paths.map((p, i) => {
           >
             <title>{s.name}</title>
             <g transform={`rotate(${s.angle} ${C} ${C})`}>
+              <g class="shard-gem">
+                <path class="facet facet--ul" d={`M ${T.tip} L ${T.ls} L ${T.mid} Z`} />
+                <path class="facet facet--ur" d={`M ${T.tip} L ${T.rs} L ${T.mid} Z`} />
+                <path class="facet facet--ll" d={`M ${T.ls} L ${T.base} L ${T.mid} Z`} />
+                <path class="facet facet--lr" d={`M ${T.rs} L ${T.base} L ${T.mid} Z`} />
+                <path class="shard-edge" d={`M ${T.tip} L ${T.rs} L ${T.base} L ${T.ls} Z`} />
+                <path class="shard-ridge" d={`M ${T.tip} L ${T.mid} L ${T.base}`} />
+              </g>
               <path
-                class="shard-body"
-                d={`M ${C} ${C - R - 26} L ${C + 11} ${C - R + 6} L ${C} ${C - R + 34} L ${C - 11} ${C - R + 6} Z`}
+                class="shard-spark"
+                d={`M ${C} ${C - R - 44} L ${C + 1.6} ${C - R - 37.6} L ${C + 8} ${C - R - 36} L ${C + 1.6} ${C - R - 34.4} L ${C} ${C - R - 28} L ${C - 1.6} ${C - R - 34.4} L ${C - 8} ${C - R - 36} L ${C - 1.6} ${C - R - 37.6} Z`}
               />
             </g>
             <text x={s.lx} y={s.ly} class="shard-label" text-anchor="middle" dominant-baseline="middle">
@@ -76,7 +186,138 @@ const shards = paths.map((p, i) => {
   </div>
 </section>
 
+<script>
+  // The eye at the hub of the wheel follows the pointer.
+  const wheel = document.querySelector<SVGSVGElement>(".powers-hero .wheel");
+  const iris = document.querySelector<SVGGElement>("[data-eye-iris]");
+  if (wheel && iris && matchMedia("(pointer: fine)").matches) {
+    let frame = 0;
+    let px = 0;
+    let py = 0;
+    const look = () => {
+      frame = 0;
+      const box = wheel.getBoundingClientRect();
+      const dx = px - (box.left + box.width / 2);
+      const dy = py - (box.top + box.height / 2);
+      const d = Math.hypot(dx, dy) || 1;
+      const reach = Math.min(1, d / 260);
+      iris.style.transform = `translate(${((dx / d) * reach * 14).toFixed(2)}px, ${((dy / d) * reach * 5).toFixed(2)}px)`;
+    };
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        px = e.clientX;
+        py = e.clientY;
+        if (!frame) frame = requestAnimationFrame(look);
+      },
+      { passive: true },
+    );
+  }
+</script>
+
 <style>
+  .powers-hero {
+    background: radial-gradient(ellipse at 70% 45%, #17121f 0%, var(--color-obsidian) 70%);
+  }
+  .cosmos {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+  }
+  .nebula {
+    position: absolute;
+    inset: -10%;
+    background:
+      radial-gradient(ellipse 38% 30% at 74% 42%, color-mix(in srgb, var(--color-amethyst) 48%, transparent), transparent 70%),
+      radial-gradient(ellipse 30% 22% at 88% 70%, color-mix(in srgb, var(--color-ember) 34%, transparent), transparent 70%),
+      radial-gradient(ellipse 26% 34% at 58% 78%, color-mix(in srgb, var(--color-verdigris) 45%, transparent), transparent 70%),
+      radial-gradient(ellipse 22% 18% at 66% 22%, color-mix(in srgb, var(--color-gold) 22%, transparent), transparent 70%);
+    filter: blur(30px);
+  }
+  .starfield {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .star {
+    fill: var(--color-parchment);
+  }
+  .star--warm {
+    fill: var(--color-gold-bright);
+  }
+  .glint path {
+    stroke: color-mix(in srgb, var(--color-gold-bright) 60%, transparent);
+    stroke-width: 0.6;
+  }
+  .glint circle {
+    fill: color-mix(in srgb, var(--color-gold-bright) 18%, transparent);
+  }
+  .orbits ellipse {
+    stroke: color-mix(in srgb, var(--color-gold-dim) 40%, transparent);
+    stroke-width: 1;
+    stroke-dasharray: 1 7;
+  }
+  .cosmos-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, var(--color-obsidian) 0%, color-mix(in srgb, var(--color-obsidian) 70%, transparent) 30%, transparent 60%),
+      linear-gradient(0deg, var(--color-obsidian) 0%, transparent 25%);
+  }
+  @media (max-width: 1023px) {
+    .cosmos-shade {
+      background: linear-gradient(0deg, var(--color-obsidian) 0%, color-mix(in srgb, var(--color-obsidian) 55%, transparent) 60%, color-mix(in srgb, var(--color-obsidian) 30%, transparent) 100%);
+    }
+  }
+
+  .eye {
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-gold-bright) 70%, transparent))
+      drop-shadow(0 0 14px color-mix(in srgb, var(--color-gold) 40%, transparent));
+  }
+  .eye-ray {
+    stroke: var(--color-gold-bright);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+  }
+  .eye-gem {
+    fill: var(--color-gold-bright);
+  }
+  .eye-lid {
+    fill: none;
+    stroke: var(--color-gold-bright);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .eye-lid--upper {
+    stroke-width: 2.2;
+  }
+  .eye-lid--lower {
+    stroke-width: 1.4;
+  }
+  .eye-shadow {
+    fill: rgba(0, 0, 0, 0.25);
+  }
+  .eye-striation {
+    stroke: color-mix(in srgb, var(--color-bronze) 45%, transparent);
+    stroke-width: 0.5;
+  }
+  .eye-limbal {
+    fill: none;
+    stroke: var(--color-bronze-dark);
+    stroke-width: 1.4;
+  }
+  .eye-iris {
+    transition: transform 0.18s ease-out;
+  }
+  .eye-pupil {
+    fill: #050403;
+  }
+  .eye-glint {
+    fill: #fff8e4;
+  }
+
   .powers-title {
     font-weight: 600;
     line-height: 0.9;
@@ -106,23 +347,65 @@ const shards = paths.map((p, i) => {
   .wheel-ring--inner {
     stroke-dasharray: 2 6;
   }
-  .wheel-ring--core {
-    stroke: var(--color-gold);
-  }
   .wheel-spoke {
     stroke: color-mix(in srgb, var(--color-bronze-dark) 90%, transparent);
     stroke-width: 1;
   }
-  .wheel-core {
-    fill: var(--color-gold-bright);
+
+  .shard-gem {
+    transition: filter 0.35s ease;
+  }
+  .facet {
+    transition: fill 0.35s ease;
+  }
+  .facet--ul { fill: color-mix(in srgb, var(--c) 42%, var(--color-obsidian)); }
+  .facet--ur { fill: color-mix(in srgb, var(--c) 24%, var(--color-obsidian)); }
+  .facet--ll { fill: color-mix(in srgb, var(--c) 18%, var(--color-obsidian)); }
+  .facet--lr { fill: color-mix(in srgb, var(--c) 9%, var(--color-obsidian)); }
+  .shard-edge {
+    fill: none;
+    stroke: color-mix(in srgb, var(--c) 80%, transparent);
+    stroke-width: 1;
+    stroke-linejoin: miter;
+  }
+  .shard-ridge {
+    fill: none;
+    stroke: color-mix(in srgb, var(--c) 55%, #fff);
+    stroke-width: 0.6;
+    opacity: 0.5;
+  }
+  .shard-spark {
+    fill: #fff6d8;
+    opacity: 0;
+    transition: opacity 0.3s ease;
   }
 
-  .shard-body {
-    fill: color-mix(in srgb, var(--c) 14%, var(--color-obsidian));
-    stroke: color-mix(in srgb, var(--c) 70%, transparent);
-    stroke-width: 1.2;
-    transition: fill 0.35s ease, stroke 0.35s ease;
+  .shard.is-lit .facet--ul { fill: #fff3cf; }
+  .shard.is-lit .facet--ur { fill: var(--color-gold-bright); }
+  .shard.is-lit .facet--ll { fill: var(--color-gold); }
+  .shard.is-lit .facet--lr { fill: var(--color-bronze); }
+  .shard.is-lit .shard-edge { stroke: var(--color-gold-bright); }
+  .shard.is-lit .shard-gem {
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-gold-bright) 65%, transparent));
   }
+  .shard.is-lit .shard-spark { opacity: 0.9; }
+
+  .shard:hover .facet--ul,
+  .shard:focus-visible .facet--ul { fill: color-mix(in srgb, var(--c) 55%, #fff); }
+  .shard:hover .facet--ur,
+  .shard:focus-visible .facet--ur { fill: var(--c); }
+  .shard:hover .facet--ll,
+  .shard:focus-visible .facet--ll { fill: color-mix(in srgb, var(--c) 70%, var(--color-obsidian)); }
+  .shard:hover .facet--lr,
+  .shard:focus-visible .facet--lr { fill: color-mix(in srgb, var(--c) 45%, var(--color-obsidian)); }
+  .shard:hover .shard-edge,
+  .shard:focus-visible .shard-edge { stroke: color-mix(in srgb, var(--c) 60%, #fff); }
+  .shard:hover .shard-gem,
+  .shard:focus-visible .shard-gem {
+    filter: drop-shadow(0 0 7px var(--c));
+  }
+  .shard:hover .shard-spark,
+  .shard:focus-visible .shard-spark { opacity: 1; }
   .shard-label {
     font-family: var(--font-display);
     font-size: 11px;
@@ -132,17 +415,8 @@ const shards = paths.map((p, i) => {
     fill: var(--color-parchment-dim);
     transition: fill 0.3s ease;
   }
-  .shard.is-lit .shard-body {
-    fill: var(--color-gold);
-    stroke: var(--color-gold-bright);
-  }
   .shard.is-lit .shard-label {
     fill: var(--color-gold-bright);
-  }
-  .shard:hover .shard-body,
-  .shard:focus-visible .shard-body {
-    fill: var(--c);
-    stroke: var(--c);
   }
   .shard:hover .shard-label,
   .shard:focus-visible .shard-label {
